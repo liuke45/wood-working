@@ -4,15 +4,7 @@ FastAPI + SQLAlchemy 2 + PostgreSQL。接口文档在启动后由 `/docs` 和 `/
 
 ## 本地启动
 
-```powershell
-cd F:\wood-working\apps\api
-py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -e ".[dev]"
-Copy-Item .env.example .env
-docker compose up -d postgres
-.venv\Scripts\alembic.exe upgrade head
-.venv\Scripts\uvicorn.exe muxu_api.main:app --reload
-```
+按照[运行与验收 · API 开发](../../docs/运行与验收.md#api-开发)初始化虚拟环境、配置与数据库。之后在仓库根目录执行 `python scripts/muxu.py serve`。
 
 健康检查：`GET http://127.0.0.1:8000/health`。交互式 API：`http://127.0.0.1:8000/docs`。
 
@@ -36,4 +28,4 @@ docker compose up -d postgres
 
 ## 运行配置
 
-复制 `.env.example` 为 `.env`，部署时必须替换 JWT 密钥和数据库凭证；PostgreSQL 配置会拒绝默认密钥或少于 32 个字符的密钥。线上需通过 HTTPS 提供 API，并将 `MUXU_CORS_ORIGINS` 限定为正式站点域名。迁移使用 Alembic，服务启动不自动创建表。
+本地 `local.env.template` 配合 Docker Compose 使用，初始化时生成独立 JWT 密钥。部署时必须替换 JWT 密钥和数据库凭证；PostgreSQL 配置会拒绝默认密钥或少于 32 个字符的密钥。线上需通过 HTTPS 提供 API，并将 `MUXU_CORS_ORIGINS` 限定为正式站点域名。迁移使用 Alembic，服务启动不自动创建表。
