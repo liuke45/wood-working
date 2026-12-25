@@ -1,0 +1,129 @@
+@media screen {
+  .title {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .title span {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .columns,
+  .clients {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(330px, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    margin: 22px 0;
+    align-items: start;
+  }
+  .columns > *,
+  .clients > * {
+    min-width: 0;
+  }
+  .columns h3 {
+    margin: 0 0 16px;
+  }
+  .columns textarea {
+    margin: 10px 0 16px;
+  }
+  .columns :global(#entries) > div {
+    white-space: pre-wrap;
+  }
+  .columns :global(#saved) > div {
+    padding-right: 10px;
+  }
+  .columns button,
+  .columns a {
+    min-height: 44px;
+    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .columns button:hover,
+  .columns a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  :global(#desk) .columns :global(#account) {
+    padding: 24px;
+    background: var(--oat);
+    border: 0;
+  }
+  .columns form label,
+  .columns form input {
+    width: 100%;
+  }
+  .clients {
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.65fr);
+  }
+  @media (max-width: 940px) {
+    .columns,
+    .clients {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .title {
+      margin-bottom: 16px;
+    }
+    :global(#desk) .columns :global(#account) {
+      padding: 16px;
+    }
+  }
+}
+@media screen {
+  .need {
+    flex: 1 1 620px;
+    display: grid;
+    grid-template-columns: minmax(180px, 2.5fr) repeat(4, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .need span {
+    text-align: center;
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .need em {
+    display: block;
+    color: var(--ink);
+    font: 550 16px/26px sans-serif;
+  }
+  .need b {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .need i {
+    width: 44px;
+    height: 18px;
+    flex: none;
+    background: center/cover;
+    box-shadow: 2px 4px #ab865b;
+    transform: skewY(-15deg);
+  }
+  .need > span:last-child em {
+    color: var(--pine);
+  }
+  [data-short="true"] > .need > span:last-child em {
+    color: var(--rust);
+  }
+  :global(#business-desk) .stockRow[data-short="true"] {
+    background: #fffaf2;
+    box-shadow: inset 3px 0 var(--rust);
+  }
+  @media (max-width: 740px) {
+    .need {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .need b {
+      grid-column: 1/-1;
+      margin-bottom: 8px;
+    }
+    .need em {
+      font-size: 14px;
+    }
+  }
+}

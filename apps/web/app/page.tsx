@@ -19,7 +19,15 @@ export default function Home() {
   const origin = useRef<HTMLElement>(null);
   useEffect(() => {
     function leave(e: KeyboardEvent) {
-      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (
+        e.key !== "Escape" ||
+        e.defaultPrevented ||
+        (e.target instanceof Element &&
+          e.target.closest(
+            '[role="dialog"], [role="listbox"], [aria-expanded="true"][role="combobox"], dialog[open]',
+          ))
+      )
+        return;
       if (detail) {
         inspect(false);
         document.getElementById("inspect")?.focus();
@@ -28,8 +36,8 @@ export default function Home() {
       origin.current?.focus();
       origin.current = null;
     }
-    document.addEventListener("keydown", leave);
-    return () => document.removeEventListener("keydown", leave);
+    window.addEventListener("keydown", leave);
+    return () => window.removeEventListener("keydown", leave);
   }, [detail]);
   const choose: PickWork = (...args) => {
     origin.current = document.activeElement as HTMLElement;
@@ -37,8 +45,8 @@ export default function Home() {
     reset((n) => n + 1);
     inspect(false);
     const target = document.getElementById("design");
-    target.focus({ preventScroll: true });
-    target.scrollIntoView();
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView();
   };
   return (
     <>
@@ -78,7 +86,7 @@ export default function Home() {
         />
       </main>
       <footer className="row">
-        木序　MU XU<a href="#top">回到页首 ↑</a>
+        木序　MU XU<a href="#top">回到页首</a>
       </footer>
     </>
   );

@@ -1,3 +1,4 @@
+import { Action } from "./ui/controls";
 import { useEffect, useRef, useState } from "react";
 import { mountModel } from "./model";
 import { species } from "./knowledge";
@@ -31,9 +32,9 @@ function Drawing({ state }: { state: Design }) {
           style={{ filter: "brightness(.7)" }}
         />
       ))}
-      {shelves > 0 && plank(h * 0.77)}
-      {shelves >= 2 && plank(h * 0.44)}
-      {shelves >= 3 && plank(h * 0.3)}
+      {Array.from({ length: shelves }, (_, i) => (
+        <g key={i}>{plank((h * 0.77 * (i + 1)) / shelves)}</g>
+      ))}
       {[30, w - 62].map((x) => (
         <rect key={x} x={x} width={32} height={h} />
       ))}
@@ -96,15 +97,15 @@ export function Scene({
         >
           <Drawing state={state} />
         </div>
-        <button id="hot" ref={hot} onClick={inspect}>
+        <Action id="hot" ref={hot} onClick={inspect}>
           ＋ 连接
-        </button>
+        </Action>
         <span id="dims">
           {state.w} × {state.d} × {state.h} mm
         </span>
       </div>
       <div className="spread actions">
-        <button
+        <Action
           id="angle"
           onClick={() => {
             spin(false);
@@ -112,20 +113,20 @@ export function Scene({
           }}
         >
           视角复位
-        </button>
-        <button
+        </Action>
+        <Action
           id="explode"
           aria-pressed={expanded}
           onClick={() => expand(!expanded)}
         >
           {expanded ? "重新组装" : "拆开构件"}
-        </button>
-        <button id="inspect" onClick={inspect}>
+        </Action>
+        <Action id="inspect" onClick={inspect}>
           连接特写
-        </button>
-        <button id="spin" onClick={() => spin(!spinning)}>
+        </Action>
+        <Action id="spin" onClick={() => spin(!spinning)}>
           {spinning ? "停止旋转" : "自动旋转"}
-        </button>
+        </Action>
       </div>
     </>
   );

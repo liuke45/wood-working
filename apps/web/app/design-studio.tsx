@@ -1,7 +1,8 @@
+import { muxuApi } from "./api-client";
 import Script from "next/script";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { works } from "./works";
-import { species, sample } from "./knowledge";
+import { species } from "./knowledge";
 import {
   connections,
   describe,
@@ -19,93 +20,33 @@ import { Scene } from "./scene";
 import { JointView } from "./joint-view";
 import { Workshop } from "./workshop";
 import { RecordsView, useRecords } from "./records";
-import { muxuApi, type ApiMaterial } from "./api-client";
+import { Timber, useMaterials } from "./timber";
+import { Action } from "./ui/controls";
+import { Choice, Measure, Stepper, Memo } from "./ui/fields";
+import { Sheet } from "./ui/sheet";
+import css from "./studio.module.css";
 import "./studio.css";
 
-function Timber({ apply }: { apply: (i: number) => void }) {
-  const [pair, set] = useState([0, 1]);
-  const samples = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    samples.current
-      .querySelectorAll("canvas")
-      .forEach((canvas, i) => sample(canvas, pair[i]));
-  }, [pair]);
-  return (
-    <div id="woods">
-      <small>05　/　WOOD NOTES</small>
-      <h2>木材图鉴</h2>
-      <p>
-        先想想家具怎么用。每天放杯子的桌面，要考虑磕碰；准备染色的柜门，要先试一试吸色是否均匀。
-      </p>
-      <div ref={samples} className="samples">
-        {pair.map((value, i) => (
-          <div key={i}>
-            <label>
-              {i ? "对照" : "选材"}　
-              <select
-                value={value}
-                onChange={(e) => {
-                  const next = +e.target.value;
-                  set(
-                    pair.map((old, n) =>
-                      n === i ? next : old === next ? value : old,
-                    ),
-                  );
-                }}
-              >
-                {species.map(([name], n) => (
-                  <option key={name} value={n}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <canvas width="700" height="190" aria-hidden="true" />
-            <div aria-live="polite">
-              <em>{species[value][1]}</em>
-              <dl>
-                {["辨认纹理", "常见用途", "加工提示"].map((title, n) => (
-                  <Fragment key={title}>
-                    <dt>{title}</dt>
-                    <dd>{species[value][n + 3]}</dd>
-                  </Fragment>
-                ))}
-              </dl>
-            </div>
-            <button onClick={() => apply(value)}>应用到家具 ↗</button>
-          </div>
-        ))}
-      </div>
-      <div className="note">
-        木纹为示意。颜色会随板材、光照和涂装变化。延伸阅读：
-        <a href="https://www.wood-database.com/" target="_blank" rel="noopener">
-          The Wood Database
-        </a>
-      </div>
-    </div>
-  );
-}
-function Bill({ state, save }: { state: Design; save: (s: Design) => void }) {
-  const [materials, setMaterials] = useState<ApiMaterial[] | null>(null);
+function Bill({
+  state,
+  save,
+  rate,
+  invalid,
+}: {
+  state: Design;
+  save: (s: Design) => void;
+  rate?: number;
+  invalid: boolean;
+}) {
+  const [open, toggle] = useState(false);
+  const [show, ask] = useState(false);
+  const [busy, pending] = useState(false);
   const [inquiryMessage, setInquiryMessage] = useState("");
   const [inquiryStatus, setInquiryStatus] = useState("");
-  useEffect(() => {
-    muxuApi
-      .materials()
-      .then(setMaterials)
-      .catch(() => setMaterials(null));
-  }, []);
-  const slug = ["white-oak", "black-walnut", "cherry", "ash", "beech", "pine"][
-    state.species
-  ];
-  const price = materials?.find((m) => m.slug === slug)?.price_per_m3;
-  const rate = price && price > 0 ? price : undefined;
   const { heading, parts, total, note, csv } = estimate(
     state,
     rate === undefined ? undefined : { [state.species]: rate },
   );
-  const dialog = useRef<HTMLDialogElement>(null),
-    wish = useRef<HTMLTextAreaElement>(null);
   return (
     <>
       <div className="spread summary">
@@ -117,8 +58,17 @@ function Bill({ state, save }: { state: Design; save: (s: Design) => void }) {
           </div>
         </div>
         <div>
-          <button
+          <Action
+            aria-expanded={open}
+            aria-controls="bill"
+            id="show-bill"
+            onClick={() => toggle(!open)}
+          >
+            {open ? "收起用料" : "查看用料"}
+          </Action>
+          <Action
             id="save"
+            disabled={invalid}
             className="primary"
             onClick={() => {
               save(state);
@@ -133,14 +83,25 @@ function Bill({ state, save }: { state: Design; save: (s: Design) => void }) {
             }}
           >
             保存方案
-          </button>
-          <button id="ask" onClick={() => dialog.current.showModal()}>
-            定制咨询 ↗
-          </button>
+          </Action>
+          <Action
+            id="ask"
+            disabled={invalid}
+            onClick={() => {
+              setInquiryStatus("");
+              ask(true);
+            }}
+          >
+            定制咨询
+          </Action>
         </div>
       </div>
-      <details id="bill">
-        <summary>零件尺寸、用料与估算</summary>
+      {invalid && (
+        <p role="alert">请先修正尺寸。预算和用料按上次有效尺寸显示。</p>
+      )}
+      <div id="bill" hidden={!open} className={css.bill}>
+        <h3>零件清单</h3>
+        <p>{describe(state)}</p>
         <div id="parts">
           <table>
             <thead>
@@ -162,62 +123,74 @@ function Bill({ state, save }: { state: Design; save: (s: Design) => void }) {
           </table>
           <p>{note}</p>
         </div>
-        <button id="export" onClick={() => download("木序-用料.csv", csv)}>
+        <Action
+          id="export"
+          disabled={invalid}
+          onClick={() => download("木序-用料.csv", csv)}
+        >
           下载 CSV
-        </button>
-        <button id="print" onClick={() => window.print()}>
+        </Action>
+        <Action id="print" disabled={invalid} onClick={() => window.print()}>
           打印 / 存为 PDF
-        </button>
-      </details>
-      <dialog id="inquiry" ref={dialog} aria-labelledby="brief-title">
-        <form method="dialog">
-          <button style={{ float: "right" }}>关闭 ×</button>
-          <h3 id="brief-title">定制需求单</h3>
-          <p id="brief">{describe(state)}</p>
-          <textarea
+        </Action>
+      </div>
+      <a href="#works" className={css.returnLink}>
+        返回家具图录
+      </a>
+      <Sheet open={show} change={ask} title="定制需求单" id="inquiry">
+        <p id="brief">{describe(state)}</p>
+        <label>
+          补充要求
+          <Memo
             id="wish"
-            ref={wish}
-            aria-label="补充要求"
             placeholder="放置位置、可用空间、预算或其他要求"
             value={inquiryMessage}
-            onChange={(event) => setInquiryMessage(event.target.value)}
-          />
-          <p>下载需求单可在本机完成。登录账户后也可提交到云端工作台。</p>
-          <button
-            type="button"
-            onClick={async () => {
-              const token = sessionStorage.getItem("muxu-access-token");
-              if (!token) {
-                setInquiryStatus("请先在“我的方案”登录云端账户");
-                return;
-              }
-              try {
-                await muxuApi.createInquiry(token, state, inquiryMessage);
-                window.dispatchEvent(new Event("muxu-inquiry"));
-                setInquiryMessage("");
-                setInquiryStatus("咨询已保存到云端工作台");
-              } catch {
-                setInquiryStatus("云端提交失败，请检查登录状态和 API 连接");
-              }
+            disabled={busy}
+            onChange={(e) => {
+              setInquiryMessage(e.target.value);
+              setInquiryStatus("");
             }}
-          >
-            提交到云端工作台
-          </button>
-          {inquiryStatus && <p role="status">{inquiryStatus}</p>}
-          <button
-            id="download"
-            className="primary"
-            onClick={() =>
-              download(
-                "木序-定制需求.txt",
-                describe(state) + "\n" + wish.current.value,
-              )
+          />
+        </label>
+        <p>下载需求单可在本机完成。登录后可提交到自己的云端工作台。</p>
+        <Action
+          disabled={busy}
+          onClick={async () => {
+            const token = sessionStorage.getItem("muxu-access-token");
+            if (!token) {
+              setInquiryStatus("请先在“我的方案”登录云端账户");
+              return;
             }
-          >
-            下载需求单
-          </button>
-        </form>
-      </dialog>
+            pending(true);
+            setInquiryStatus("正在提交…");
+            try {
+              await muxuApi.createInquiry(token, state, inquiryMessage);
+              window.dispatchEvent(new Event("muxu-inquiry"));
+              setInquiryMessage("");
+              setInquiryStatus("咨询已保存到云端工作台");
+            } catch {
+              setInquiryStatus("云端提交失败，请检查登录状态和 API 连接后重试");
+            } finally {
+              pending(false);
+            }
+          }}
+        >
+          提交到云端工作台
+        </Action>
+        <Action
+          id="download"
+          className="primary"
+          onClick={() =>
+            download(
+              "木序-定制需求.txt",
+              describe(state) + "\n" + inquiryMessage,
+            )
+          }
+        >
+          下载需求单
+        </Action>
+        <p role="status">{inquiryStatus}</p>
+      </Sheet>
     </>
   );
 }
@@ -238,6 +211,13 @@ export function DesignStudio({
   inspect,
 }: Props) {
   const records = useRecords();
+  const catalog = useMaterials();
+  const [draft, setDraft] = useState<{
+    revision: number;
+    fields: Partial<Record<"w" | "h" | "d", string>>;
+  }>({ revision, fields: {} });
+  const fields = draft.revision === revision ? draft.fields : {};
+  const invalid = dimensions.some(([key]) => fields[key] !== undefined);
   const [ready, setReady] = useState(false),
     [study, select] = useState(0);
   const [, , reason] = goals[state.goal];
@@ -246,8 +226,8 @@ export function DesignStudio({
   const back = () => {
     inspect(false);
     const el = document.getElementById("design");
-    el.focus({ preventScroll: true });
-    el.scrollIntoView();
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView();
   };
   function load(data: Design) {
     setState(data);
@@ -256,8 +236,8 @@ export function DesignStudio({
   }
   useEffect(() => {
     if (detail) {
-      document.getElementById("back").focus({ preventScroll: true });
-      document.getElementById("detail").scrollIntoView({ block: "start" });
+      document.getElementById("back")?.focus({ preventScroll: true });
+      document.getElementById("detail")?.scrollIntoView({ block: "start" });
     }
   }, [detail]);
   const jointView = (
@@ -267,63 +247,54 @@ export function DesignStudio({
       selected={detail ? state.joint : study}
       onChoose={(i) => (detail ? update({ joint: i }) : select(i))}
       preview={detail}
+      allowed={detail ? workJoints(state.index) : undefined}
     />
   );
   const choices = {
-    species: ["木材", species.map((row) => row[0])],
-    shelves: [
-      "下层收纳",
-      Array.from({ length: works[state.index].maxShelves + 1 }, (_, i) =>
-        i ? `${i} 层` : "无层板",
-      ),
-    ],
-    joint: ["围板与腿", workJoints(state.index).map((i) => connections[i])],
-    goal: ["使用需求", goals.map((row) => row[0])],
+    species: ["木种", species.map((row) => row[0])],
+    joint: ["连接方式", workJoints(state.index).map((i) => connections[i])],
+    goal: ["连接目标", goals.map((row) => row[0])],
   } as const;
   const bounds = limits(state.index);
   function menu(key: keyof typeof choices) {
     const [label, options] = choices[key];
+    const ids =
+      key === "joint" ? workJoints(state.index) : options.map((_, i) => i);
     return (
-      <label>
-        {label}
-        <select
+      <div className={css.field}>
+        <span>{label}</span>
+        <Choice
           id={key}
-          value={
-            key === "joint"
-              ? workJoints(state.index).indexOf(state.joint)
-              : state[key]
-          }
-          onChange={(e) =>
-            update({
-              [key]:
-                key === "joint"
-                  ? workJoints(state.index)[+e.target.value]
-                  : +e.target.value,
-            })
-          }
-        >
-          {options.map((name, i) => (
-            <option key={name} value={i}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+          label={label}
+          grain={key === "species" ? state.species : undefined}
+          items={options.map((label, i) => ({ label, value: String(ids[i]) }))}
+          value={String(state[key])}
+          change={(v) => update({ [key]: +v })}
+        />
+      </div>
     );
   }
   return (
     <>
       <Script src="/vendor/three.min.js" onReady={() => setReady(true)} />
-      <section id="design" className="wrap" tabIndex={-1}>
-        <small>03　/　DESIGN YOUR OWN</small>
-        <div className="spread">
-          <h2 className="studio-heading">
-            <span className="studio-title">自由设计</span>
-            <span id="product">{works[state.index].name}</span>
-          </h2>
-          <button id="defaults" onClick={() => load(original(state.index))}>
-            恢复原款 ↺
-          </button>
+      <section id="design" className={`wrap ${css.editor}`} tabIndex={-1}>
+        <div className={css.heading}>
+          <h2>自由设计</h2>
+          <div>
+            <Choice
+              id="product"
+              label="选择家具"
+              items={works.map(({ name }, i) => ({
+                label: name,
+                value: String(i),
+              }))}
+              value={String(state.index)}
+              change={(v) => load(original(+v))}
+            />
+          </div>
+          <Action id="defaults" onClick={() => load(original(state.index))}>
+            恢复原款
+          </Action>
         </div>
         <div className="config">
           <div>
@@ -334,44 +305,62 @@ export function DesignStudio({
               inspect={() => inspect(true)}
             />
             <p id="story">
-              {works[state.index].note}　{works[state.index].structure}。
-              {works[state.index].safety}　概念作品 · <span>拖动旋转</span>
+              {works[state.index].note}{" "}
+              <span id="structure">
+                {works[state.index].structure}。{works[state.index].safety}
+              </span>
+              　概念作品 · <span>拖动旋转</span>
             </p>
           </div>
           <div className="params">
             <div id="sizes">
+              <div className={css.unit}>
+                <b>外形尺寸</b>
+                <span>单位 mm</span>
+              </div>
               {dimensions.map(([key, label]) => {
                 const [min, max] = bounds[key];
                 return (
-                  <label key={key}>
-                    {label}
-                    <input
-                      id={"param" + key}
-                      type="range"
-                      min={min}
-                      max={max}
-                      step="10"
-                      value={state[key]}
-                      onChange={(e) => update({ [key]: +e.target.value })}
-                    />
-                    <output>{state[key]} mm</output>
-                  </label>
+                  <Measure
+                    key={key}
+                    id={"param" + key}
+                    label={label}
+                    min={min}
+                    max={max}
+                    value={state[key]}
+                    draft={fields[key]}
+                    edit={(raw) => {
+                      const valid =
+                        /^[0-9]+$/.test(raw) && +raw >= min && +raw <= max;
+                      setDraft({
+                        revision,
+                        fields: { ...fields, [key]: valid ? undefined : raw },
+                      });
+                      if (valid) update({ [key]: +raw });
+                    }}
+                  />
                 );
               })}
             </div>
             {menu("species")}
-            {menu("shelves")}
+            <div className={css.field}>
+              <span>层板</span>
+              <Stepper
+                value={state.shelves}
+                max={works[state.index].maxShelves}
+                change={(shelves) => update({ shelves })}
+              />
+            </div>
+            {menu("goal")}
             {menu("joint")}
-            <details open>
-              <summary>连接助手 · 按需求推荐</summary>
-              {menu("goal")}
+            <div className={css.advice}>
               <p id="suggest">
                 {connections[joint]} · {reason}
                 {joint !== goals[state.goal][1]
                   ? "（本款不提供该连接，已切换为可用方案）"
                   : ""}
               </p>
-              <button
+              <Action
                 id="accept"
                 onClick={() => {
                   update({ joint });
@@ -379,29 +368,24 @@ export function DesignStudio({
                 }}
               >
                 应用建议
-              </button>
-            </details>
-            <aside id="structure" className="structure-note">
-              <b>{works[state.index].structure}</b>
-              <p>{works[state.index].safety}</p>
-              <small>
-                当前连接候选：
-                {workJoints(state.index)
-                  .map((i) => connections[i])
-                  .join("、")}
-              </small>
-            </aside>
+              </Action>
+            </div>
           </div>
         </div>
         {detail && (
           <div id="detail">
-            <button id="back" onClick={back}>
-              ← 返回整件
-            </button>
+            <Action id="back" onClick={back}>
+              返回整件
+            </Action>
             <div id="detailBody">{jointView}</div>
           </div>
         )}
-        <Bill state={state} save={records.save} />
+        <Bill
+          rate={catalog.rates[state.species]}
+          invalid={invalid}
+          state={state}
+          save={records.save}
+        />
       </section>
       <Workshop
         ready={ready}
@@ -410,6 +394,7 @@ export function DesignStudio({
       />
       <section id="library">
         <Timber
+          catalog={catalog}
           apply={(species) => {
             update({ species });
             back();

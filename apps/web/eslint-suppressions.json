@@ -14,16 +14,6 @@
       "count": 6
     }
   },
-  "app/design-studio.tsx": {
-    "no-restricted-syntax": {
-      "count": 18
-    }
-  },
-  "app/desk-navigation.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
-    }
-  },
   "app/finance.tsx": {
     "no-restricted-syntax": {
       "count": 21
@@ -36,7 +26,7 @@
   },
   "app/joint-view.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 3
     }
   },
   "app/mixed-view.tsx": {
@@ -66,7 +56,7 @@
   },
   "app/records.tsx": {
     "no-restricted-syntax": {
-      "count": 32
+      "count": 18
     }
   },
   "app/remnants.tsx": {
@@ -74,14 +64,9 @@
       "count": 9
     }
   },
-  "app/scene.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "app/workshop.tsx": {
     "no-restricted-syntax": {
-      "count": 5
+      "count": 2
     }
   }
 }

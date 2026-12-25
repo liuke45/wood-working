@@ -26,7 +26,10 @@ export async function flows(page, frame, width) {
     assert.equal(await page.locator(".tile").count(), 6);
     await click(page.locator(".tile").filter({ hasText: "长岸茶几" }));
     await navigate("design");
-    assert.equal(await el("product").innerText(), "长岸茶几");
+    assert.equal(
+      await el("product").locator("span").first().innerText(),
+      "长岸茶几",
+    );
     if (width === 1440) {
       await click(el("explode"));
       assert.equal(await el("explode").innerText(), "重新组装");
@@ -36,16 +39,21 @@ export async function flows(page, frame, width) {
     await el("jointName").waitFor();
     await click(el("back"));
     await el("paramw").fill("810");
-    await el("species").selectOption("1");
-    await el("goal").selectOption({ index: 1 });
+    await click(el("species"));
+    await click(page.getByRole("option", { name: "黑胡桃木" }));
+    await click(el("goal"));
+    await click(page.getByRole("option", { name: "搬家时拆装" }));
     await click(el("accept"));
-    assert.equal(await el("joint").inputValue(), "3");
+    assert.equal(
+      await el("joint").locator("span").first().innerText(),
+      "拆装角码",
+    );
     assert(await frame.locator("#hardware details").evaluate((n) => n.open));
     await click(el("back"));
     assert.match(await el("dims").innerText(), /810/);
   });
   await run("导出实际清单与咨询弹窗", async () => {
-    await click(frame.locator("#bill summary"));
+    await click(frame.locator("#show-bill"));
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       click(el("export")),
@@ -59,6 +67,7 @@ export async function flows(page, frame, width) {
     assert.match(await el("brief").innerText(), /810/);
     await page.keyboard.press("Escape");
     await el("inquiry").waitFor({ state: "hidden" });
+    await page.waitForFunction(() => document.activeElement?.id === "ask");
     await click(el("save"));
   });
   await run("手记及方案刷新后恢复", async () => {
@@ -71,15 +80,24 @@ export async function flows(page, frame, width) {
     assert.match(await el("entries").innerText(), /白橡木 12 mm/);
     await click(frame.locator("#saved button").first());
     assert.equal(await el("paramw").inputValue(), "810");
-    assert.equal(await el("joint").inputValue(), "3");
-    assert.equal(await el("species").inputValue(), "1");
+    assert.equal(
+      await el("joint").locator("span").first().innerText(),
+      "拆装角码",
+    );
+    assert.equal(
+      await el("species").locator("span").first().innerText(),
+      "黑胡桃木",
+    );
   });
   await run("木材图鉴应用到设计器", async () => {
     await navigate("woods");
-    const sample = frame.locator(".samples>div").first();
-    await sample.locator("select").selectOption("2");
-    await click(sample.locator("button"));
-    assert.equal(await el("species").inputValue(), "2");
+    await click(el("sample0"));
+    await click(page.getByRole("option", { name: "北美樱桃木" }));
+    await click(page.getByRole("button", { name: "应用北美樱桃木" }));
+    assert.equal(
+      await el("species").locator("span").first().innerText(),
+      "北美樱桃木",
+    );
   });
   await run("工具归位及结构试装", async () => {
     await navigate("studio");
@@ -137,7 +155,7 @@ export async function flows(page, frame, width) {
     await page.getByText("林先生").waitFor();
     await navigate("design");
     if (!(await el("ask").isVisible()))
-      await click(frame.locator("#bill summary"));
+      await click(frame.locator("#show-bill"));
     await click(el("ask"));
     await el("inquiry").locator("textarea").fill("窗边定制");
     await click(page.getByText("提交到云端工作台", { exact: true }));
@@ -165,9 +183,8 @@ export async function flows(page, frame, width) {
     assert(await desk.getByText("保存报价草稿").isDisabled());
     const jump = desk.locator(".desk-switch");
     if (width < 901) {
-      await jump
-        .locator("label:not(.order-choice) select")
-        .selectOption({ label: "客户资料" });
+      await click(el("jump"));
+      await click(page.getByRole("option", { name: "客户资料" }));
     } else {
       await click(jump.getByRole("button", { name: "客户资料" }));
     }
@@ -231,11 +248,14 @@ export async function flows(page, frame, width) {
       ),
     );
     await click(reserve);
-    await leg.getByText(/本单已留 3 · 可用 0/).waitFor();
+    await leg.getByText(/本单已留 3/).waitFor();
+    await leg.getByText(/可用 0/).waitFor();
     await leg.getByText("缺 1 件").waitFor();
     assert.equal(await leg.locator("button").count(), 0);
     assert(await plan.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
-    await plan.screenshot({ path: "test-results/review/plan-" + width + ".png" });
+    await plan.screenshot({
+      path: "test-results/review/plan-" + width + ".png",
+    });
     await click(plan.locator("summary").first());
     for (const length of [1200, 500]) {
       await stock
@@ -296,8 +316,8 @@ export async function flows(page, frame, width) {
     assert.deepEqual(overflow, []);
     await cut.screenshot({ path: "test-results/review/cut-" + width + ".png" });
     await click(cut.locator("summary"));
-    await desk.locator(".order-choice select").waitFor();
-    assert(await desk.locator(".order-choice select").inputValue());
+    await desk.locator("#order-choice").waitFor();
+    assert(await desk.locator("#order-choice").innerText());
     const phase = desk.getByLabel("更新阶段");
     assert(await phase.locator('[value="ready"]').isDisabled());
     for (const [value, text] of [

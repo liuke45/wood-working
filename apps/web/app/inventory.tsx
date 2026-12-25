@@ -1,3 +1,4 @@
+import css from "./desk.module.css";
 import { Purchase } from "./monthly";
 import { Remnants } from "./remnants";
 import { BoardOptions, boardSize } from "./board-options";
@@ -146,24 +147,42 @@ export function Inventory({
                 />
                 {plan(design, order.id, items, order.bill ?? undefined).map(
                   (row) => (
-                    <div className="stock-need" key={row.name}>
-                      <div>
+                    <div
+                      className={`stock-need ${css.stockRow}`}
+                      data-short={row.shortage > 0}
+                      key={row.name}
+                    >
+                      <div className={css.need}>
                         <b>
+                          <i
+                            style={{
+                              backgroundImage: `url(/mu-v2/${design.species}.webp)`,
+                            }}
+                          />
                           {row.label} · {row.name}
                         </b>
-                        <p>
-                          需要 {row.quantity} {row.unit} · 本单已留 {row.held} ·
-                          可用 {row.available}
-                        </p>
-                        {row.shortage > 0 ? (
-                          <strong>
-                            缺 {row.shortage} {row.unit}
-                          </strong>
-                        ) : row.held >= row.quantity ? (
-                          <span>已备齐</span>
-                        ) : (
-                          <span>库存充足</span>
-                        )}
+                        <span>
+                          需要{" "}
+                          <em>
+                            {row.quantity} {row.unit}
+                          </em>
+                        </span>
+                        <span>
+                          本单已留 <em>{row.held}</em>
+                        </span>
+                        <span>
+                          可用 <em>{row.available}</em>
+                        </span>
+                        <span>
+                          缺口{" "}
+                          <em>
+                            {row.shortage > 0
+                              ? `缺 ${row.shortage} ${row.unit}`
+                              : row.held >= row.quantity
+                                ? "已备齐"
+                                : "库存充足"}
+                          </em>
+                        </span>
                       </div>
                       {row.picks.map(({ item, quantity }) => (
                         <form

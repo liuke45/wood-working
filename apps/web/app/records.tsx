@@ -1,3 +1,6 @@
+import { Action } from "./ui/controls";
+import { TextField, Memo } from "./ui/fields";
+import css from "./desk.module.css";
 import { DeskNavigation } from "./desk-navigation";
 import { Finance } from "./finance";
 import { Outlays } from "./outlays";
@@ -613,8 +616,61 @@ export function RecordsView({
   return (
     <>
       <section className="wrap" id="notes">
-        <small>07　/　JOURNAL</small>
-        <h2>木工手记</h2>
+        <div className={css.title}>
+          <h2>木工手记</h2>
+          <span>{auth ? "云端账户" : "本地 · 仅当前浏览器"}</span>
+        </div>
+        <div className={css.columns}>
+          <div>
+            <label htmlFor="memo">今天观察到了什么？</label>
+            <Memo
+              id="memo"
+              aria-label="个人手记"
+              placeholder="记下今天的试装结果、想尝试的木材……"
+              value={memo}
+              onChange={(e) => write(e.target.value)}
+            />
+            <Action
+              id="record"
+              className="primary"
+              onClick={() => {
+                if (!memo.trim()) return notify("请先写下手记");
+                persist(
+                  {
+                    notes: [
+                      new Date().toLocaleDateString() + "　" + memo.trim(),
+                      ...notes,
+                    ],
+                  },
+                  "已保存手记",
+                );
+                const token = auth?.access_token;
+                if (token) void saveCloudNote(memo.trim());
+                write("");
+              }}
+            >
+              保存手记
+            </Action>
+          </div>
+          <div id="entries">
+            <h3>历史手记</h3>
+            {!notes.length && <p>还没有手记。试装一次，记录榫肩是否贴合。</p>}
+            <a href="#joints">观察连接</a>
+            {notes.map((text, i) => (
+              <div key={i}>
+                {text}
+                <br />
+                <Action
+                  onClick={() =>
+                    persist({ notes: notes.filter((_, n) => n !== i) })
+                  }
+                >
+                  删除
+                </Action>
+              </div>
+            ))}
+          </div>
+        </div>{" "}
         <div id="journal">
           {articles.map(([title, body]) => (
             <details key={title}>
@@ -623,190 +679,153 @@ export function RecordsView({
             </details>
           ))}
         </div>
-        <textarea
-          id="memo"
-          aria-label="个人手记"
-          placeholder="记下今天的试装结果、想尝试的木材……"
-          value={memo}
-          onChange={(e) => write(e.target.value)}
-        />
-        <button
-          id="record"
-          onClick={() => {
-            if (!memo.trim()) return notify("请先写下手记");
-            persist(
-              {
-                notes: [
-                  new Date().toLocaleDateString() + "　" + memo.trim(),
-                  ...notes,
-                ],
-              },
-              "已保存手记",
-            );
-            const token = auth?.access_token;
-            if (token) void saveCloudNote(memo.trim());
-            write("");
-          }}
-        >
-          保存手记
-        </button>
-        <div id="entries">
-          {notes.map((text, i) => (
-            <div key={i}>
-              {text}
-              <br />
-              <button
-                onClick={() =>
-                  persist({ notes: notes.filter((_, n) => n !== i) })
-                }
-              >
-                删除
-              </button>
-            </div>
-          ))}
-        </div>
       </section>
       <section className="wrap" id="desk">
         <small>08　/　YOUR STUDIO</small>
         <h2>我的方案</h2>
         <p>保存在当前浏览器，可重新编辑、导出或整理成定制需求。</p>
-        <div id="saved">
-          {projects.length ? (
-            projects.map(({ name, data }, i) => (
-              <div key={i}>
-                {name}
-                <br />
-                <button onClick={() => load(data)}>重新编辑</button>
-                <button
-                  onClick={() =>
-                    persist({ projects: projects.filter((_, n) => n !== i) })
-                  }
+        <div className={css.columns}>
+          <div id="saved">
+            <h3>{auth ? "当前账户方案" : "本地方案"}</h3>
+            {projects.length ? (
+              projects.map(({ name, data }, i) => (
+                <div key={i}>
+                  {name}
+                  <br />
+                  <Action onClick={() => load(data)}>重新编辑</Action>
+                  <Action
+                    onClick={() =>
+                      persist({ projects: projects.filter((_, n) => n !== i) })
+                    }
+                  >
+                    删除
+                  </Action>
+                </div>
+              ))
+            ) : (
+              <p>还没有方案。到自由设计里选一款家具，保存后会出现在这里。</p>
+            )}
+          </div>
+          <section id="account" aria-labelledby="account-title">
+            <h3 id="account-title">云端账户</h3>
+            {!auth ? (
+              <form onSubmit={(event) => event.preventDefault()}>
+                <label>
+                  邮箱
+                  <TextField
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                  />
+                </label>
+                <label>
+                  密码
+                  <TextField
+                    type="password"
+                    autoComplete="current-password"
+                    minLength={10}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                  />
+                </label>
+                <Action
+                  type="button"
+                  disabled={busy || !email || password.length < 10}
+                  className="primary"
+                  onClick={() => authenticate("login")}
                 >
-                  删除
-                </button>
+                  登录
+                </Action>
+                <Action
+                  type="button"
+                  disabled={busy || !email || password.length < 10}
+                  onClick={() => authenticate("register")}
+                >
+                  创建账户
+                </Action>
+                <p>登录后可把方案同步到个人账户。现有本地方案不会自动上传。</p>
+              </form>
+            ) : (
+              <div>
+                <p>已登录：{auth.user.email}</p>
+                <Action
+                  disabled={busy || !guestProjects.length}
+                  onClick={importLocal}
+                >
+                  导入本地方案（{guestProjects.length}）
+                </Action>
+                <Action
+                  onClick={() => {
+                    const refresh =
+                      sessionStorage.getItem("muxu-refresh-token");
+                    if (refresh) void muxuApi.logout(refresh);
+                    sessionStorage.removeItem("muxu-access-token");
+                    sessionStorage.removeItem("muxu-refresh-token");
+                    switchSpace(null);
+                    setAuth(null);
+                    setConflict(null);
+                    setCloudNotes(false);
+                    write("");
+                    setEmail("");
+                    setCustomers([]);
+                    setOrders([]);
+                    setInquiries([]);
+                    setCommunicationDraft({});
+                    setCommunications({});
+                    setCustomerName("");
+                    setCustomerContact("");
+                    setQuoteDraft({});
+                    setDirty({});
+                    setTotals({});
+                    setCloud([]);
+                  }}
+                >
+                  退出云端账户
+                </Action>
+                <div id="cloud-saved">
+                  {cloud.length ? (
+                    cloud.map((project) => (
+                      <div key={project.id}>
+                        {project.name}
+                        <br />
+                        <Action onClick={() => load(project.data)}>
+                          重新编辑
+                        </Action>
+                      </div>
+                    ))
+                  ) : (
+                    <p>云端还没有方案</p>
+                  )}
+                </div>
               </div>
-            ))
-          ) : (
-            <p>还没有方案。到自由设计里选一款家具，保存后会出现在这里。</p>
-          )}
+            )}
+            {conflict && (
+              <div id="sync-conflict" role="alert">
+                <strong>方案存在新版本</strong>
+                <p>
+                  云端更新时间：
+                  {new Date(conflict.remote.updated_at).toLocaleString()}。
+                  请选择要保留的版本。
+                </p>
+                <Action
+                  disabled={busy}
+                  onClick={() => void resolveConflict("remote")}
+                >
+                  使用云端版本
+                </Action>
+                <Action
+                  disabled={busy}
+                  onClick={() => void resolveConflict("local")}
+                >
+                  保留本地版本
+                </Action>
+              </div>
+            )}
+          </section>
         </div>
-        <section id="account" aria-labelledby="account-title">
-          <h3 id="account-title">云端账户</h3>
-          {!auth ? (
-            <form onSubmit={(event) => event.preventDefault()}>
-              <label>
-                邮箱
-                <input
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                />
-              </label>
-              <label>
-                密码
-                <input
-                  type="password"
-                  autoComplete="current-password"
-                  minLength={10}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                />
-              </label>
-              <button
-                type="button"
-                disabled={busy || !email || password.length < 10}
-                onClick={() => authenticate("login")}
-              >
-                登录
-              </button>
-              <button
-                type="button"
-                disabled={busy || !email || password.length < 10}
-                onClick={() => authenticate("register")}
-              >
-                创建账户
-              </button>
-              <p>登录后可把方案同步到个人账户。现有本地方案不会自动上传。</p>
-            </form>
-          ) : (
-            <div>
-              <p>已登录：{auth.user.email}</p>
-              <button
-                disabled={busy || !guestProjects.length}
-                onClick={importLocal}
-              >
-                导入本地方案（{guestProjects.length}）
-              </button>
-              <button
-                onClick={() => {
-                  const refresh = sessionStorage.getItem("muxu-refresh-token");
-                  if (refresh) void muxuApi.logout(refresh);
-                  sessionStorage.removeItem("muxu-access-token");
-                  sessionStorage.removeItem("muxu-refresh-token");
-                  switchSpace(null);
-                  setAuth(null);
-                  setConflict(null);
-                  setCloudNotes(false);
-                  write("");
-                  setEmail("");
-                  setCustomers([]);
-                  setOrders([]);
-                  setInquiries([]);
-                  setCommunicationDraft({});
-                  setCommunications({});
-                  setCustomerName("");
-                  setCustomerContact("");
-                  setQuoteDraft({});
-                  setDirty({});
-                  setTotals({});
-                  setCloud([]);
-                }}
-              >
-                退出云端账户
-              </button>
-              <div id="cloud-saved">
-                {cloud.length ? (
-                  cloud.map((project) => (
-                    <div key={project.id}>
-                      {project.name}
-                      <br />
-                      <button onClick={() => load(project.data)}>
-                        重新编辑
-                      </button>
-                    </div>
-                  ))
-                ) : (
-                  <p>云端还没有方案</p>
-                )}
-              </div>
-            </div>
-          )}
-          {conflict && (
-            <div id="sync-conflict" role="alert">
-              <strong>方案存在新版本</strong>
-              <p>
-                云端更新时间：
-                {new Date(conflict.remote.updated_at).toLocaleString()}。
-                请选择要保留的版本。
-              </p>
-              <button
-                disabled={busy}
-                onClick={() => void resolveConflict("remote")}
-              >
-                使用云端版本
-              </button>
-              <button
-                disabled={busy}
-                onClick={() => void resolveConflict("local")}
-              >
-                保留本地版本
-              </button>
-            </div>
-          )}
-        </section>
         {auth && (
           <section id="business-desk" aria-labelledby="business-title">
             <h3 id="business-title">客户与订单工作台</h3>
@@ -817,234 +836,241 @@ export function RecordsView({
               }))}
             />
             <p>客户资料与内部报价按账户保存；报价为工作草稿，须人工复核。</p>
-            <div className="business-customers">
-              <h4>客户资料 · {customers.length}</h4>
-              <label>
-                姓名
-                <input
-                  value={customerName}
-                  onChange={(event) => setCustomerName(event.target.value)}
-                />
-              </label>
-              <label>
-                联系方式
-                <input
-                  value={customerContact}
-                  onChange={(event) => setCustomerContact(event.target.value)}
-                />
-              </label>
-              <button
-                disabled={!customerName.trim()}
-                onClick={() => void addCustomer()}
-              >
-                保存客户
-              </button>
-              {customers.map((customer) => (
-                <p key={customer.id}>
-                  <b>{customer.name}</b>
-                  {customer.contact ? ` · ${customer.contact}` : ""}
-                </p>
-              ))}
-            </div>
-            <div className="business-inquiries">
-              <h4>定制咨询 · {inquiries.length}</h4>
-              {inquiries.length ? (
-                inquiries.map((inquiry) => {
-                  const id = inquiry.id;
-                  const locked =
-                    orders.some((o) => o.inquiry_id === id) ||
-                    inquiry.status === "closed";
-                  return (
-                    <article className="business-record" key={inquiry.id}>
-                      <h4>{describe(inquiry.project_data)}</h4>
-                      <p>{inquiry.message || "未填写补充要求"}</p>
-                      <label>
-                        关联客户
-                        <select
-                          value={inquiry.customer_id ?? ""}
-                          onChange={async (event) => {
-                            if (!auth) return;
-                            try {
-                              await muxuApi.setInquiryCustomer(
-                                auth.access_token,
-                                inquiry.id,
-                                event.target.value || null,
-                              );
-                              await refreshBusiness(auth.access_token);
-                            } catch (error) {
-                              await businessError(error);
-                            }
-                          }}
-                        >
-                          <option value="">未关联</option>
-                          {customers.map((customer) => (
-                            <option key={customer.id} value={customer.id}>
-                              {customer.name}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label>
-                        咨询状态
-                        <select
-                          disabled={orders.some(
-                            (o) => o.inquiry_id === inquiry.id,
-                          )}
-                          value={inquiry.status}
-                          onChange={async (event) => {
-                            if (!auth) return;
-                            try {
-                              await muxuApi.updateInquiryStatus(
-                                auth.access_token,
-                                inquiry.id,
-                                event.target.value as ApiInquiry["status"],
-                              );
-                              await refreshBusiness(auth.access_token);
-                            } catch (error) {
-                              await businessError(error);
-                            }
-                          }}
-                        >
-                          <option value="received">已收到</option>
-                          <option value="reviewing">评估中</option>
-                          <option disabled value="quoted">
-                            已报价
-                          </option>
-                          <option disabled value="in_production">
-                            制作中
-                          </option>
-                          <option disabled value="completed">
-                            已完成
-                          </option>
-                          <option value="closed">已关闭</option>
-                        </select>
-                      </label>
-                      <details
-                        onToggle={(e) => {
-                          if (e.currentTarget.open && !communications[id])
-                            void muxuApi
-                              .communications(auth.access_token, id)
-                              .then((rows) =>
-                                setCommunications((old) => ({
-                                  ...old,
-                                  [id]: rows.map((r) => r.body),
-                                })),
-                              )
-                              .catch(businessError);
-                        }}
-                      >
-                        <summary>沟通记录</summary>
-                        {(communications[inquiry.id] ?? []).map(
-                          (body, index) => (
-                            <p key={`${index}-${body}`}>{body}</p>
-                          ),
-                        )}
-                        <textarea
-                          aria-label="新增沟通记录"
-                          value={communicationDraft[inquiry.id] ?? ""}
-                          onChange={(event) =>
-                            setCommunicationDraft((old) => ({
-                              ...old,
-                              [inquiry.id]: event.target.value,
-                            }))
-                          }
-                        />
-                        <button
-                          onClick={() => void addCommunication(inquiry.id)}
-                        >
-                          添加记录
-                        </button>
-                      </details>
-                      <details
-                        onToggle={(e) => {
-                          if (e.currentTarget.open && totals[id] === undefined)
-                            void loadQuote(id);
-                        }}
-                      >
-                        <summary>内部报价草稿</summary>
-                        {locked && <p>报价已锁定，仅供查看。</p>}
-                        {totals[id] != null && (
-                          <p>
-                            已保存报价：¥{totals[id]}
-                            {dirty[id] ? "（修改未保存）" : ""}
-                          </p>
-                        )}
-                        <button onClick={() => void loadQuote(id)}>
-                          重新载入报价
-                        </button>
-                        <fieldset disabled={locked || totals[id] === undefined}>
-                          {(
-                            [
-                              "material_cost",
-                              "hardware_cost",
-                              "labor_cost",
-                              "finishing_cost",
-                              "shipping_cost",
-                              "reserve_percent",
-                            ] as const
-                          ).map((field) => (
-                            <label key={field}>
-                              {
-                                {
-                                  material_cost: "材料费",
-                                  hardware_cost: "五金连接件",
-                                  labor_cost: "工时",
-                                  finishing_cost: "涂装",
-                                  shipping_cost: "运费",
-                                  reserve_percent: "预留比例 %",
-                                }[field]
+            <div className={css.clients}>
+              <div className="business-customers">
+                <h4>客户资料 · {customers.length}</h4>
+                <label>
+                  姓名
+                  <input
+                    value={customerName}
+                    onChange={(event) => setCustomerName(event.target.value)}
+                  />
+                </label>
+                <label>
+                  联系方式
+                  <input
+                    value={customerContact}
+                    onChange={(event) => setCustomerContact(event.target.value)}
+                  />
+                </label>
+                <button
+                  disabled={!customerName.trim()}
+                  onClick={() => void addCustomer()}
+                >
+                  保存客户
+                </button>
+                {customers.map((customer) => (
+                  <p key={customer.id}>
+                    <b>{customer.name}</b>
+                    {customer.contact ? ` · ${customer.contact}` : ""}
+                  </p>
+                ))}
+              </div>
+              <div className="business-inquiries">
+                <h4>定制咨询 · {inquiries.length}</h4>
+                {inquiries.length ? (
+                  inquiries.map((inquiry) => {
+                    const id = inquiry.id;
+                    const locked =
+                      orders.some((o) => o.inquiry_id === id) ||
+                      inquiry.status === "closed";
+                    return (
+                      <article className="business-record" key={inquiry.id}>
+                        <h4>{describe(inquiry.project_data)}</h4>
+                        <p>{inquiry.message || "未填写补充要求"}</p>
+                        <label>
+                          关联客户
+                          <select
+                            value={inquiry.customer_id ?? ""}
+                            onChange={async (event) => {
+                              if (!auth) return;
+                              try {
+                                await muxuApi.setInquiryCustomer(
+                                  auth.access_token,
+                                  inquiry.id,
+                                  event.target.value || null,
+                                );
+                                await refreshBusiness(auth.access_token);
+                              } catch (error) {
+                                await businessError(error);
                               }
-                              <input
-                                type="number"
-                                min="0"
-                                value={
-                                  quoteDraft[id]?.[field] ??
-                                  (field === "reserve_percent" ? 10 : 0)
-                                }
-                                onChange={(event) => {
-                                  setDirty((old) => ({ ...old, [id]: true }));
-                                  setQuoteDraft((old) => ({
-                                    ...old,
-                                    [inquiry.id]: {
-                                      material_cost: 0,
-                                      hardware_cost: 0,
-                                      labor_cost: 0,
-                                      finishing_cost: 0,
-                                      shipping_cost: 0,
-                                      reserve_percent: 10,
-                                      notes:
-                                        "内部报价草稿；需人工复核，不构成生产结算报价。",
-                                      ...old[inquiry.id],
-                                      [field]: Number(event.target.value),
-                                    },
-                                  }));
-                                }}
-                              />
-                            </label>
-                          ))}
-                          <button
-                            onClick={() => void saveInquiryQuote(inquiry.id)}
+                            }}
                           >
-                            保存报价草稿
-                          </button>
-                        </fieldset>
-                        {!locked &&
-                          inquiry.status === "quoted" &&
-                          totals[id] != null && (
-                            <button
-                              disabled={dirty[id]}
-                              onClick={() => void startOrder(id)}
-                            >
-                              创建订单
-                            </button>
+                            <option value="">未关联</option>
+                            {customers.map((customer) => (
+                              <option key={customer.id} value={customer.id}>
+                                {customer.name}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          咨询状态
+                          <select
+                            disabled={orders.some(
+                              (o) => o.inquiry_id === inquiry.id,
+                            )}
+                            value={inquiry.status}
+                            onChange={async (event) => {
+                              if (!auth) return;
+                              try {
+                                await muxuApi.updateInquiryStatus(
+                                  auth.access_token,
+                                  inquiry.id,
+                                  event.target.value as ApiInquiry["status"],
+                                );
+                                await refreshBusiness(auth.access_token);
+                              } catch (error) {
+                                await businessError(error);
+                              }
+                            }}
+                          >
+                            <option value="received">已收到</option>
+                            <option value="reviewing">评估中</option>
+                            <option disabled value="quoted">
+                              已报价
+                            </option>
+                            <option disabled value="in_production">
+                              制作中
+                            </option>
+                            <option disabled value="completed">
+                              已完成
+                            </option>
+                            <option value="closed">已关闭</option>
+                          </select>
+                        </label>
+                        <details
+                          onToggle={(e) => {
+                            if (e.currentTarget.open && !communications[id])
+                              void muxuApi
+                                .communications(auth.access_token, id)
+                                .then((rows) =>
+                                  setCommunications((old) => ({
+                                    ...old,
+                                    [id]: rows.map((r) => r.body),
+                                  })),
+                                )
+                                .catch(businessError);
+                          }}
+                        >
+                          <summary>沟通记录</summary>
+                          {(communications[inquiry.id] ?? []).map(
+                            (body, index) => (
+                              <p key={`${index}-${body}`}>{body}</p>
+                            ),
                           )}
-                      </details>
-                    </article>
-                  );
-                })
-              ) : (
-                <p>还没有云端咨询。可在设计器的“定制咨询”中提交。</p>
-              )}
+                          <textarea
+                            aria-label="新增沟通记录"
+                            value={communicationDraft[inquiry.id] ?? ""}
+                            onChange={(event) =>
+                              setCommunicationDraft((old) => ({
+                                ...old,
+                                [inquiry.id]: event.target.value,
+                              }))
+                            }
+                          />
+                          <button
+                            onClick={() => void addCommunication(inquiry.id)}
+                          >
+                            添加记录
+                          </button>
+                        </details>
+                        <details
+                          onToggle={(e) => {
+                            if (
+                              e.currentTarget.open &&
+                              totals[id] === undefined
+                            )
+                              void loadQuote(id);
+                          }}
+                        >
+                          <summary>内部报价草稿</summary>
+                          {locked && <p>报价已锁定，仅供查看。</p>}
+                          {totals[id] != null && (
+                            <p>
+                              已保存报价：¥{totals[id]}
+                              {dirty[id] ? "（修改未保存）" : ""}
+                            </p>
+                          )}
+                          <button onClick={() => void loadQuote(id)}>
+                            重新载入报价
+                          </button>
+                          <fieldset
+                            disabled={locked || totals[id] === undefined}
+                          >
+                            {(
+                              [
+                                "material_cost",
+                                "hardware_cost",
+                                "labor_cost",
+                                "finishing_cost",
+                                "shipping_cost",
+                                "reserve_percent",
+                              ] as const
+                            ).map((field) => (
+                              <label key={field}>
+                                {
+                                  {
+                                    material_cost: "材料费",
+                                    hardware_cost: "五金连接件",
+                                    labor_cost: "工时",
+                                    finishing_cost: "涂装",
+                                    shipping_cost: "运费",
+                                    reserve_percent: "预留比例 %",
+                                  }[field]
+                                }
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={
+                                    quoteDraft[id]?.[field] ??
+                                    (field === "reserve_percent" ? 10 : 0)
+                                  }
+                                  onChange={(event) => {
+                                    setDirty((old) => ({ ...old, [id]: true }));
+                                    setQuoteDraft((old) => ({
+                                      ...old,
+                                      [inquiry.id]: {
+                                        material_cost: 0,
+                                        hardware_cost: 0,
+                                        labor_cost: 0,
+                                        finishing_cost: 0,
+                                        shipping_cost: 0,
+                                        reserve_percent: 10,
+                                        notes:
+                                          "内部报价草稿；需人工复核，不构成生产结算报价。",
+                                        ...old[inquiry.id],
+                                        [field]: Number(event.target.value),
+                                      },
+                                    }));
+                                  }}
+                                />
+                              </label>
+                            ))}
+                            <button
+                              onClick={() => void saveInquiryQuote(inquiry.id)}
+                            >
+                              保存报价草稿
+                            </button>
+                          </fieldset>
+                          {!locked &&
+                            inquiry.status === "quoted" &&
+                            totals[id] != null && (
+                              <button
+                                disabled={dirty[id]}
+                                onClick={() => void startOrder(id)}
+                              >
+                                创建订单
+                              </button>
+                            )}
+                        </details>
+                      </article>
+                    );
+                  })
+                ) : (
+                  <p>还没有云端咨询。可在设计器的“定制咨询”中提交。</p>
+                )}
+              </div>
             </div>
             <Finance
               token={auth.access_token}

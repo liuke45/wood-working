@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import css from "./gallery.module.css";
 import { works } from "./works";
 import { Action } from "./ui/controls";
 
@@ -53,7 +54,7 @@ export function Hero({ choose }: { choose: PickWork }) {
     [bare, setBare] = useState(false),
     [measure, setMeasure] = useState(false);
   return (
-    <section className="hero">
+    <section className={`hero ${css.hero}`}>
       <div className="copy">
         <div className="v-caption">
           <i />
@@ -94,7 +95,7 @@ export function Hero({ choose }: { choose: PickWork }) {
           bare={bare}
         />
         {measure && (
-          <div className="v-dims">
+          <div className={css.dimensions}>
             <span>宽 420 mm</span>
             <span>深 320 mm</span>
             <span>高 480 mm</span>
@@ -107,42 +108,49 @@ export function Hero({ choose }: { choose: PickWork }) {
 export function Gallery({ choose }: { choose: PickWork }) {
   const [space, setSpace] = useState("全部");
   return (
-    <section id="works" className="section">
-      <h2>家具图录</h2>
-      <div className="controls">
-        {["全部", ...new Set(works.map((w) => w.space))].map((name) => (
-          <Action
-            key={name}
-            onClick={() => setSpace(name)}
-            aria-pressed={space === name}
-          >
-            {name}
-          </Action>
-        ))}
+    <section id="works" className={`section ${css.gallery}`}>
+      <div className={css.head}>
+        <h2>家具图录</h2>
+        <div className="controls">
+          {["全部", ...new Set(works.map((w) => w.space))].map((name) => (
+            <Action
+              key={name}
+              onClick={() => setSpace(name)}
+              aria-pressed={space === name}
+            >
+              {name}
+            </Action>
+          ))}
+        </div>
       </div>
       <div className="grid">
         {works.map(({ name, space: place, w, d, h }, index) => {
           if (space !== "全部" && place !== space) return null;
           return (
             <Action key={name} className="tile" onClick={() => choose(index)}>
-              <svg viewBox="0 0 320 270" aria-hidden="true">
-                <image
-                  href={
-                    index
-                      ? "/mu-v2/work-" + index + ".webp"
-                      : "/mu-v2/side-0-1.webp"
-                  }
-                  x="25"
-                  width="270"
-                  height="270"
-                />
-              </svg>
-              <span className="row">
-                <h3>{name}</h3>↗
+              <span className={css.visual}>
+                <span>概念设计</span>
+                <svg viewBox="0 0 320 270" aria-hidden="true">
+                  <image
+                    href={
+                      index
+                        ? "/mu-v2/work-" + index + ".webp"
+                        : "/mu-v2/side-0-1.webp"
+                    }
+                    x="25"
+                    width="270"
+                    height="270"
+                  />
+                </svg>
               </span>
-              <span className="note">
-                {place}　{w} × {d} × {h}
+              <span className={css.name}>
+                <strong>{name}</strong>
+                <small>{place}</small>
               </span>
+              <span className={css.size}>
+                {w} × {d} × {h} mm
+              </span>
+              <span className={css.start}>开始设计</span>
             </Action>
           );
         })}

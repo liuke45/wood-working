@@ -11,7 +11,8 @@
     color: var(--ink);
     scroll-margin-top: 12px;
   }
-  main #library {
+  main > #library {
+    width: 100%;
     display: block;
     padding: 0;
     margin: 0;
@@ -25,8 +26,8 @@
   }
   main :is(#design, #studio, #woods, #joints, #notes, #desk) h2 {
     margin: 0 0 24px;
-    font: 540 34px/48px var(--serif);
-    letter-spacing: 0.045em;
+    font: 500 34px/48px var(--serif);
+    letter-spacing: 0.02em;
   }
   #design #product {
     display: flex;
@@ -37,7 +38,7 @@
     font-size: 16px;
   }
   .studio-title {
-    font: 540 34px/48px var(--serif);
+    font: 500 34px/48px var(--serif);
     color: var(--ink);
   }
   #design .config {
@@ -65,7 +66,7 @@
     align-items: center;
   }
   #design .params :is(select, input) {
-    border-radius: 3px;
+    border-radius: var(--radius-control);
   }
   #design #structure {
     padding: 14px 16px;
@@ -85,7 +86,7 @@
     background: transparent;
   }
   #design #total {
-    font: 540 26px/36px var(--serif);
+    font: 600 28px/36px var(--sans);
   }
   #design :is(#save, #ask, #print, #export) {
     min-height: 46px;
@@ -124,10 +125,7 @@
     width: 100%;
     min-height: 112px;
   }
-  #studio #wall {
-    background: var(--oat) url(/mu-v2/workshop.webp) center/cover;
-    border-radius: 3px;
-  }
+
   #studio :is(#tool-catalog, #progress),
   #joints #hardware {
     margin-top: 18px;
@@ -159,62 +157,34 @@
   #joints #jointName {
     font: 540 24px/36px var(--serif);
   }
-  #woods .samples > button:nth-child(1),
-  #woods .samples > div:nth-child(1) {
-    --grain: url(/mu-v2/0.webp);
+  main #studio {
+    grid-template-columns: minmax(0, 1.55fr) minmax(285px, 1fr);
+    gap: 24px 4vw;
+    align-items: start;
   }
-  #woods .samples > button:nth-child(2),
-  #woods .samples > div:nth-child(2) {
-    --grain: url(/mu-v2/1.webp);
+  main #studio > h2 {
+    order: -2;
+    grid-column: 1/-1;
+    margin: 0;
   }
-  #woods .samples > button:nth-child(3),
-  #woods .samples > div:nth-child(3) {
-    --grain: url(/mu-v2/2.webp);
-  }
-  #woods .samples > button:nth-child(4),
-  #woods .samples > div:nth-child(4) {
-    --grain: url(/mu-v2/3.webp);
-  }
-  #woods .samples > button:nth-child(5),
-  #woods .samples > div:nth-child(5) {
-    --grain: url(/mu-v2/4.webp);
-  }
-  #woods .samples > button:nth-child(6),
-  #woods .samples > div:nth-child(6) {
-    --grain: url(/mu-v2/5.webp);
-  }
-  #woods .samples {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px;
-    margin: 20px 0;
-  }
-  #woods .samples > button {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    text-align: left;
-    justify-content: end;
-    padding: 10px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    gap: 10px;
+  main #studio > .bench {
+    order: -1;
     min-width: 0;
-    color: var(--ink);
+    position: relative;
+    background: var(--oat) url(/mu-v2/workshop.webp) center/cover;
   }
-  #woods .samples > button:before {
-    content: "";
-    display: block;
-    height: clamp(80px, 10vw, 170px);
-    background: var(--grain) center/cover;
+
+  main #studio > article {
+    padding: 0;
   }
-  #woods .samples > button > canvas,
-  #woods .samples > button > i {
+  #studio a,
+  #joints a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #joints .joint-layout[hidden] {
     display: none;
-  }
-  #woods .samples > button[aria-pressed="true"] {
-    border-color: var(--pine);
-    background: #eef1e9;
   }
   #woods .note {
     padding: 14px 0;
@@ -270,7 +240,7 @@
     background: transparent;
   }
   #business-title {
-    font: 540 26px/38px var(--serif);
+    font: 600 20px/30px var(--sans);
     margin-bottom: 16px;
   }
   .desk-switch {
@@ -285,7 +255,7 @@
     align-items: center;
     gap: 4px 18px;
   }
-  .desk-switch label {
+  .desk-switch .mobile-jump {
     display: none;
   }
   .desk-links button {
@@ -300,7 +270,7 @@
     box-shadow: inset 0 -2px var(--pine);
     color: var(--pine);
   }
-  .desk-switch span {
+  .desk-switch > span {
     color: var(--rust);
   }
   #business-desk :is(details, section, article, [id]) {
@@ -308,7 +278,7 @@
     min-width: 0;
   }
   #business-desk h4 {
-    font: 540 21px/32px var(--serif);
+    font: 600 20px/30px var(--sans);
     margin: 12px 0 18px;
   }
   #business-desk
@@ -329,7 +299,7 @@
     margin: 12px 0;
     padding: 20px;
     border: 1px solid var(--line);
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     background: #fffefa;
     min-width: 0;
   }
@@ -345,7 +315,7 @@
     padding: 16px;
     background: var(--oat);
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
   }
   #business-desk :is(.mixed, .cuts, .inventory) svg {
     max-width: 100%;
@@ -371,7 +341,7 @@
     background: transparent;
   }
   #business-desk .production > summary {
-    font: 540 20px/30px var(--serif);
+    font: 600 20px/30px var(--sans);
     padding: 13px 0;
   }
   #business-desk :is(.costs, .payments, .monthly-report, .finance, .outlays) b {
@@ -428,7 +398,7 @@
     max-width: 100%;
     padding: 8px 14px;
     border: 1px solid #929b8c;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     white-space: normal;
   }
   #business-desk form button:not([type="button"]) {
@@ -486,8 +456,8 @@
   }
   main :is(#design, #studio, #woods, #joints, #notes, #desk) h2,
   .studio-title {
-    font-size: 27px;
-    line-height: 39px;
+    font-size: 26px;
+    line-height: 36px;
     margin-bottom: 16px;
   }
   #design #product {
@@ -497,13 +467,14 @@
   #design #product .studio-title {
     margin: 0;
   }
-  #woods .samples {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+  main #studio {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
-  #woods .samples > button {
-    padding: 6px;
-    font-size: 14px;
+  main #studio > article {
+    order: 0;
   }
   #desk #account form {
     display: grid;
@@ -512,7 +483,7 @@
   .desk-links {
     display: none;
   }
-  .desk-switch label {
+  .desk-switch .mobile-jump {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -695,7 +666,7 @@
     background: var(--paper);
     color: var(--ink);
     text-align: center;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     font-size: 14px;
   }
   .model-notice button {
@@ -711,5 +682,110 @@
   }
   #business-desk:has(.order-choice) :is(details, section, article, [id]) {
     scroll-margin-top: 146px;
+  }
+}
+
+@media screen {
+  /* 为异步工具目录预留折叠行，避免恢复下方图鉴锚点时发生二次滚动。 */
+  main #studio .tool-directory {
+    min-height: 84px;
+    display: flow-root;
+  }
+  main #studio .tool-directory > :is(#tool-catalog, p) {
+    margin: 0;
+    padding: 14px 0;
+    line-height: 26px;
+  }
+  main #studio .tool-directory summary {
+    min-height: 44px;
+    display: list-item;
+    line-height: 44px;
+  }
+  main #studio .tool-directory > p {
+    font-size: 14px;
+    max-width: none;
+  }
+  #business-desk .desk-switch button[role="combobox"] {
+    width: 100%;
+    min-width: 0;
+  }
+  #business-desk .desk-switch button[role="combobox"] span:first-of-type {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media screen {
+  main #studio .bench,
+  main #design #viewport {
+    border-radius: var(--radius-preview);
+    overflow: hidden;
+  }
+  #business-desk .production-steps {
+    padding: 0;
+    list-style-position: inside;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+    gap: 12px;
+  }
+  #business-desk .production-steps li {
+    padding: 12px;
+    border-block-start: 2px solid var(--line);
+  }
+  #business-desk .production-steps [aria-current] {
+    background: #e8eee2;
+    border-color: var(--pine);
+  }
+  #business-desk .production-steps small {
+    display: block;
+    color: var(--soft);
+  }
+  main
+    :is(#desk, #notes, #studio, #design, #joints, #woods)
+    button:not([role="combobox"]) {
+    font: 500 16px/24px var(--sans);
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: var(--radius-control);
+  }
+  main
+    :is(#desk, #notes, #studio, #design, #joints, #woods)
+    button[role="combobox"] {
+    border-radius: var(--radius-control);
+  }
+  #business-desk form label,
+  .params label {
+    font: 500 14px/22px var(--sans);
+  }
+  #business-desk :is(.costs, .payments, .monthly-report, .finance, .outlays) b {
+    font: 600 28px/36px var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  main :is(#notes, #desk, #studio) h3 {
+    font: 600 20px/30px var(--sans);
+    letter-spacing: 0;
+  }
+  #design .params input:not([type="range"]),
+  main #account input {
+    border-radius: var(--radius-control);
+  }
+  #design .summary #total {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media screen and (max-width: 900px) {
+  main :is(#notes, #desk, #studio) h3,
+  #business-desk h4,
+  #business-desk .production > summary {
+    font: 600 18px/28px var(--sans);
+  }
+  #design .summary #total,
+  #business-desk :is(.costs, .payments, .monthly-report, .finance, .outlays) b {
+    font: 600 24px/32px var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  main #design .actions {
+    flex-wrap: wrap;
   }
 }

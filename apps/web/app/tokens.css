@@ -8,3 +8,13 @@
   --quick: 220ms;
   --slow: 650ms;
 }
+
+:root {
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-preview: 12px;
+  --radius-panel: 16px;
+  --sans:
+    "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+}

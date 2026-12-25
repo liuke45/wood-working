@@ -39,7 +39,7 @@ try {
   mkdirSync("test-results/review", { recursive: true });
   for (const width of [1440, 390]) {
     const page = await browser.newPage({
-      viewport: { width, height: 900 },
+      viewport: { width, height: width === 390 ? 844 : 900 },
       reducedMotion: "reduce",
       hasTouch: width === 390,
     });
@@ -453,12 +453,53 @@ try {
       assert(
         await page.evaluate(() => document.body.scrollWidth <= innerWidth),
       );
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator(".model-notice").waitFor({ state: "detached" });
+      await page.screenshot({ path: `test-results/review/hero-${width}.png` });
+      const geometry = await page.evaluate(() => {
+        const box = (s) => document.querySelector(s).getBoundingClientRect();
+        return {
+          introBottom: box(".hero .v-model").bottom,
+          fold: innerHeight,
+          scene: box("#studio .bench").top,
+          title: box("#studio h2").bottom,
+          tools: box("#studio article").top,
+          heading: box("#design h2").top,
+          reset: box("#defaults").top,
+          overflow: [
+            "#works",
+            "#design",
+            "#woods",
+            "#studio",
+            "#notes",
+            "#desk",
+          ].filter((s) => {
+            const el = document.querySelector(s);
+            return el.scrollWidth > el.clientWidth + 1;
+          }),
+        };
+      });
+      assert(geometry.introBottom <= geometry.fold, JSON.stringify(geometry));
+      assert(
+        geometry.title <= geometry.scene &&
+          geometry.scene <= geometry.tools + 1,
+        JSON.stringify(geometry),
+      );
+      assert(
+        Math.abs(geometry.heading - geometry.reset) < 16,
+        JSON.stringify(geometry),
+      );
+      assert.deepEqual(geometry.overflow, []);
+      for (const id of ["design", "woods", "studio", "desk"])
+        await page
+          .locator("#" + id)
+          .screenshot({ path: `test-results/review/${id}-${width}.png` });
       assert.equal(await page.locator(".tile").count(), 6);
       assert.equal(await page.locator("nav a").count(), 7);
       for (let i = 0; i < 6; i++) {
         await page.locator(".tile").nth(i).click();
         assert.equal(
-          await page.locator("#product").innerText(),
+          await page.locator("#product span").first().innerText(),
           [
             "窗边几",
             "薄暮床头架",
@@ -468,23 +509,52 @@ try {
             "低格书架",
           ][i],
         );
+        const plus = page.getByRole("button", { name: "增加层板" });
+        const minus = page.getByRole("button", { name: "减少层板" });
+        const max = [2, 2, 1, 3, 1, 4][i];
+        for (let n = 0; n < max && (await plus.isEnabled()); n++)
+          await plus.click();
+        assert(await plus.isDisabled());
         assert.equal(
-          await page.locator("#shelves option").count(),
-          [3, 3, 2, 4, 2, 5][i],
+          await page.locator("#shelves output").innerText(),
+          `${max} 层`,
         );
-        assert.equal(
-          await page.locator("#paramw").getAttribute("min"),
-          ["320", "360", "700", "420", "800", "600"][i],
+        for (let n = 0; n < max; n++) await minus.click();
+        assert(await minus.isDisabled());
+        const min = [320, 360, 700, 420, 800, 600][i];
+        const input = page.locator("#paramw");
+        await input.fill(String(min));
+        assert(
+          (await page.locator("#dims").innerText()).startsWith(String(min)),
         );
+        await input.fill("");
+        assert(await page.locator("#save").isDisabled());
+        await input.fill(String(min - 1));
+        assert(await page.locator("#ask").isDisabled());
+        assert(
+          (await page.locator("#dims").innerText()).startsWith(String(min)),
+        );
+        await input.fill(String(min + 1));
+        assert(await page.locator("#save").isEnabled());
         assert((await page.locator("#structure").innerText()).length > 12);
       }
       assert(!/�|\?\?/.test(await page.locator("body").innerText()));
       if (!process.env.REVIEW_URL)
-        await page.screenshot({ path: "test-results/review/" + width + ".png" });
+        await page.screenshot({
+          path: "test-results/review/" + width + ".png",
+        });
       if (!process.env.REVIEW_URL)
-        await page
-          .locator("#works")
-          .screenshot({ path: "test-results/review/gallery-" + width + ".png" });
+        await page.locator("#works").screenshot({
+          path: "test-results/review/gallery-" + width + ".png",
+        });
+      const product = page.locator("#product");
+      await product.press("Enter");
+      await page.getByRole("listbox").waitFor();
+      await page.keyboard.press("Escape");
+      await page.getByRole("listbox").waitFor({ state: "hidden" });
+      await page.waitForFunction(
+        () => document.activeElement?.id === "product",
+      );
       await page.getByText("黑胡桃木", { exact: true }).first().click();
       const hero = page.locator(".hero");
       await page.route(
@@ -512,13 +582,32 @@ try {
       });
       await page.locator(".measure").click();
       await page.locator(".hero .primary").press("Enter");
-      assert.equal(await sub.locator("#species").inputValue(), "1");
-      assert.equal(await sub.locator("#shelves").inputValue(), "0");
+      assert.equal(
+        await sub.locator("#species span").first().innerText(),
+        "黑胡桃木",
+      );
+      assert.equal(await sub.locator("#shelves output").innerText(), "0 层");
       await page.keyboard.press("Escape");
-      assert(
-        await page
-          .locator(".hero .primary")
-          .evaluate((el) => el === document.activeElement),
+      await page
+        .waitForFunction(
+          () =>
+            document.activeElement === document.querySelector(".hero .primary"),
+          null,
+          { timeout: 2000 },
+        )
+        .catch(async (e) => {
+          console.log(
+            "escape target",
+            await page.evaluate(() => [
+              document.activeElement?.outerHTML.slice(0, 140),
+              document.querySelector("[role=listbox]")?.outerHTML.slice(0, 130),
+            ]),
+          );
+          throw e;
+        });
+      await page.waitForFunction(
+        () =>
+          document.activeElement === document.querySelector(".hero .primary"),
       );
       await page.locator('nav a[href="#woods"]').click();
       await page.waitForURL("**/#woods");
@@ -533,13 +622,17 @@ try {
       await page.locator("#woods").waitFor({ state: "attached" });
       await page.goto(target + "/#woods");
       await page.waitForFunction(woodsInView);
+
       await page.reload();
       await page.locator("#tool-catalog").waitFor();
       await page.waitForFunction(woodsInView);
       await page.getByRole("button", { name: "书房", exact: true }).click();
       assert.equal(await page.locator(".tile").count(), 2);
       await page.locator(".tile").first().click();
-      assert.equal(await sub.locator("#product").innerText(), "小满书桌");
+      assert.equal(
+        await sub.locator("#product span").first().innerText(),
+        "小满书桌",
+      );
       if (width === 390)
         await sub.locator("#mount svg").waitFor({ state: "visible" });
       await flows(page, sub, width);
@@ -556,9 +649,14 @@ try {
       await page.getByRole("img", { name: "黑胡桃木窗边几，无层板" }).waitFor();
       await page.getByRole("button", { name: "显示尺寸" }).click();
       await page.getByText("宽 420 × 深 320 × 高 480 mm").waitFor();
-      assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+      assert(
+        await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      );
       await page.locator(".model-notice").waitFor({ state: "detached" });
-      await page.screenshot({ path: `test-results/review/system-${width}.png`, fullPage: true });
+      await page.screenshot({
+        path: `test-results/review/system-${width}.png`,
+        fullPage: true,
+      });
       assert.deepEqual(failures, []);
       console.log("OK", width);
       await page.context().tracing.stop();

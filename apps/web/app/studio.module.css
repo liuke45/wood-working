@@ -1,0 +1,241 @@
+@media screen {
+  .heading,
+  .unit,
+  .advice {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .heading > div {
+    width: 190px;
+    margin-right: auto;
+  }
+  main .editor:global(#design) .heading h2,
+  main .woods:global(#woods) h2 {
+    margin: 0;
+  }
+  .editor:global(#design) .heading button[id="product"] {
+    font: 18px/26px sans-serif;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+  }
+  .editor:global(#design) :global(#viewport) {
+    height: clamp(400px, 53vh, 600px);
+    aspect-ratio: auto;
+  }
+  .editor:global(#design) :global(#structure) {
+    background: none;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    display: inline;
+  }
+  .editor:global(#design) :global(.params) {
+    display: grid;
+    gap: 12px;
+  }
+  .editor:global(#design) :global(#sizes) {
+    display: grid;
+    gap: 10px;
+  }
+  .editor:global(#design) :global(.summary) > div:last-child {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .editor:global(#design) :global(.summary) button {
+    margin: 0;
+    min-height: 48px;
+  }
+  .editor:global(#design) :global(#ask),
+  .editor:global(#design) :global(#show-bill),
+  .bill button,
+  .compare button:not([role]) {
+    border: 1px solid #929b8c;
+    padding: 9px 12px;
+    min-height: 44px;
+  }
+  .editor .field {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    align-items: center;
+    gap: 2%;
+  }
+  .advice {
+    gap: 8px;
+  }
+  .advice p {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+  }
+  .unit span,
+  .heading > span,
+  .compare > span,
+  .compare em {
+    font: 14px/22px sans-serif;
+    color: var(--soft);
+  }
+  .returnLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .bill table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .bill td,
+  .bill th {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+  .bill td:first-child,
+  .bill th:first-child {
+    text-align: left;
+  }
+  .bill th {
+    background: var(--oat);
+  }
+  .editor [role="alert"] {
+    color: var(--rust);
+  }
+  .compare {
+    display: grid;
+    grid-template-columns: 16% repeat(2, minmax(0, 1fr));
+    margin-block: 24px;
+  }
+  .compare > * {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  .grain {
+    height: clamp(86px, 14vw, 210px);
+    background: center/cover;
+    margin: 14px 0 6px;
+  }
+  .woods p {
+    font-size: 14px;
+  }
+  .woods a {
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .heading {
+      gap: 6px;
+    }
+    .heading > div {
+      width: 145px;
+    }
+    .editor:global(#design) .heading button[id="product"] {
+      font-size: 15px;
+      padding: 6px;
+    }
+    .heading > button {
+      padding: 0;
+      font-size: 14px;
+    }
+    .editor:global(#design) :global(#viewport) {
+      height: clamp(245px, 72vw, 410px);
+    }
+    .editor:global(#design) :global(#story) {
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    .compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 12px;
+    }
+    .compare > span {
+      grid-column: 1/-1;
+      padding: 10px 0 0;
+    }
+    .compare > div {
+      border: none;
+      padding: 6px 0 14px;
+      font-size: 14px;
+    }
+    .compare button {
+      padding-inline: 5px;
+    }
+    .compare em {
+      font-size: 12px;
+    }
+    .editor:global(#design) :global(.summary) > div {
+      width: 100%;
+    }
+    .editor:global(#design) :global(.summary) button {
+      flex: 1 0 auto;
+      font-size: 14px;
+      padding-inline: 9px;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .editor:global(#design) .heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .editor:global(#design) .heading h2 {
+    font-size: clamp(21px, 6.2vw, 26px);
+    letter-spacing: 0;
+  }
+  .editor:global(#design) .heading > div {
+    width: 100%;
+    min-width: 0;
+  }
+  .editor:global(#design) .heading button[id="product"] {
+    font: 15px/22px sans-serif;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .editor:global(#design) .heading button[id="defaults"] {
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .editor:global(#design) :global(.config) {
+    margin-top: 16px;
+  }
+}
+@media screen and (max-width: 350px) {
+  .editor:global(#design) .heading {
+    grid-template-columns: 1fr auto;
+  }
+  .editor:global(#design) .heading > div {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+
+.grain {
+  border-radius: var(--radius-preview);
+}
+.editor .field > span {
+  font: 500 14px/22px var(--sans);
+}
+.editor:global(#design) :global(.params) {
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .editor:global(#design) :global(.params) {
+    gap: 12px;
+  }
+  .editor:global(#design) .heading h2 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+  .editor:global(#design) :global(.summary) button {
+    padding-inline: 6px;
+  }
+}

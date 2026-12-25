@@ -1,0 +1,273 @@
+@media screen {
+  .hero.hero :global(.copy .primary) {
+    gap: 12px;
+    min-height: 55px;
+    font-size: 17px;
+  }
+  .hero.hero :global(.controls) > button {
+    min-height: 58px;
+    justify-content: flex-start;
+  }
+  .hero.hero :global(.controls) > button:after {
+    margin-left: auto;
+  }
+  .hero.hero :global(.dot) {
+    width: 50px;
+    height: 36px;
+  }
+  .hero.hero :global(.v-pair) {
+    border: 0;
+    margin: 4px 0 12px;
+  }
+  .hero.hero :global(.room) {
+    container-type: size;
+  }
+  .hero.hero :global(.v-model) {
+    inset: auto;
+    left: 50%;
+    top: 53%;
+    transform: translate(-50%, -50%);
+    width: min(84cqh, 85cqw);
+    aspect-ratio: 1;
+    filter: saturate(0.8);
+    animation: appear 0.65s ease-out;
+  }
+  .dimensions span {
+    position: absolute;
+    font-size: 14px;
+    background: #fffef7ed;
+    padding: 4px 10px;
+    border-bottom: 1px solid var(--pine);
+  }
+  .dimensions span:before,
+  .dimensions span:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 10px;
+    width: 1px;
+    background: var(--pine);
+  }
+  .dimensions span:after {
+    left: auto;
+    right: 0;
+  }
+  .dimensions span:first-child {
+    left: 42%;
+    bottom: 3%;
+  }
+  .dimensions span:nth-child(2) {
+    top: 10%;
+    right: 17%;
+    transform: rotate(-22deg);
+  }
+  .dimensions span:last-child {
+    right: 3%;
+    top: 50%;
+    transform: rotate(-90deg);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .gallery:global(#works) .head :global(.controls),
+  .head h2 {
+    margin: 0;
+  }
+  .gallery:global(#works) .head button {
+    min-width: 44px;
+  }
+  .gallery:global(#works) :global(.tile) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+    align-items: center;
+  }
+  .visual {
+    position: relative;
+    grid-column: 1/-1;
+    aspect-ratio: 1.65;
+    background: var(--oat);
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .gallery:global(#works) .visual svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .visual > span {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: var(--soft);
+    z-index: 1;
+    font-size: 14px;
+  }
+  .name strong {
+    font: 550 22px/32px var(--serif);
+  }
+  .name small,
+  .size,
+  .start {
+    font: 14px/22px sans-serif;
+    color: var(--soft);
+    letter-spacing: normal;
+  }
+  .name small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .start {
+    grid-area: 2/2/4/3;
+    color: var(--pine);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 1100px) {
+    .hero.hero :global(.dot) {
+      width: 32px;
+      height: 26px;
+    }
+    .start {
+      grid-area: auto;
+    }
+    .gallery:global(#works) :global(.tile) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 850px) {
+    .hero.hero :global(.controls) > button {
+      min-height: 46px;
+    }
+    .hero.hero :global(.v-pair) {
+      margin: 0;
+    }
+    .hero.hero :global(.copy .primary) {
+      min-height: 48px;
+    }
+    .hero.hero :global(.room) {
+      height: clamp(280px, calc(100svh - 548px), 540px);
+    }
+    .head {
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+    .name strong {
+      font-size: 17px;
+    }
+    .visual {
+      aspect-ratio: 1.04;
+      margin-bottom: 0;
+    }
+    .visual > span {
+      top: 4px;
+      left: 6px;
+      font-size: 12px;
+    }
+    .name small,
+    .size {
+      font-size: 12px;
+    }
+    .name small {
+      margin-left: 5px;
+    }
+    .start {
+      font-size: 13px;
+    }
+    .gallery:global(#works) .visual svg {
+      height: 88%;
+      top: 10%;
+    }
+  }
+  @media (max-width: 365px) {
+    .hero.hero :global(.dot) {
+      width: 21px;
+    }
+    .hero.hero :global(.controls) > button {
+      gap: 4px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media screen {
+  main .gallery:global(#works) {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+.visual,
+.visual svg {
+  border-radius: var(--radius-preview);
+}
+.name small,
+.size,
+.start {
+  font: 400 14px/22px var(--sans);
+}
+.size {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 850px) {
+  .gallery:global(#works) .visual > span {
+    font: 400 14px/22px var(--sans);
+  }
+  .gallery:global(#works) .visual svg {
+    height: 82%;
+    top: 16%;
+  }
+  .gallery:global(#works) .head :global(.controls) {
+    gap: 8px;
+  }
+}
+
+@media screen and (max-width: 850px) {
+  main .hero:global(.hero) {
+    grid-template-rows: auto minmax(280px, 1fr);
+    min-height: calc(100svh - 93px);
+  }
+  main .hero:global(.hero) :global(.room) {
+    height: auto;
+    min-height: 280px;
+    max-height: 540px;
+  }
+  main .hero:global(.hero) :global(.copy) {
+    padding-block: 16px;
+  }
+  main .hero:global(.hero) :global(.v-size) {
+    flex-wrap: wrap;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 17px;
+  }
+  main .hero:global(.hero) :global(.v-size) small {
+    font: 400 14px/22px var(--sans);
+    white-space: nowrap;
+  }
+  main .hero:global(.hero) :global(.controls) > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  main .hero:global(.hero) :global(.v-pair) {
+    flex-shrink: 0;
+  }
+  main .hero:global(.hero) :global(.v-pair) button {
+    gap: 8px;
+  }
+}

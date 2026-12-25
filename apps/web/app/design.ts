@@ -54,15 +54,14 @@ export function describe({
 }: Design) {
   return `${works[index].name} · ${w} × ${d} × ${h} mm · ${species[i][0]} · ${shelves} 层板 · ${connections[joint]}`;
 }
+export const exampleRates = [9800, 16800, 10800, 8500, 6500, 3600];
 export function estimate(
   state: Design,
   materialRates?: Record<number, number>,
 ) {
   const { parts, hardware } = orderBillV1(state);
   const { joint } = state;
-  const rate = (materialRates ?? [9800, 16800, 10800, 8500, 6500, 3600])[
-    state.species
-  ];
+  const rate = (materialRates ?? exampleRates)[state.species];
   const volume =
     (parts.reduce((sum, [, n, x, y, z]) => sum + n * x * y * z, 0) / 1e9) *
     1.15;

@@ -1,3 +1,5 @@
+import { Action } from "./ui/controls";
+import { Choice } from "./ui/fields";
 import { useState } from "react";
 type OrderChoice = { id: string; status: string };
 const labels: Record<string, string> = {
@@ -40,7 +42,7 @@ export function DeskNavigation({ orders }: { orders: OrderChoice[] }) {
     if (scoped.has(value)) {
       if (!active && orders.length > 1) {
         notify("请先选择要查看的订单，再进入对应业务。");
-        root?.querySelector<HTMLSelectElement>(".order-choice select")?.focus();
+        root?.querySelector<HTMLButtonElement>("#order-choice")?.focus();
         return;
       }
       const id = active?.id ?? orders[0]?.id;
@@ -83,52 +85,50 @@ export function DeskNavigation({ orders }: { orders: OrderChoice[] }) {
   return (
     <div className="desk-switch">
       {orders.length > 0 && (
-        <label className="order-choice">
+        <div className="order-choice">
           当前订单
-          <select
+          <Choice
+            id="order-choice"
+            label="当前订单"
+            placeholder={`选择订单（共 ${orders.length} 单）`}
+            items={orders.map((o) => ({
+              label: `${labels[o.status] ?? o.status} · ${o.id}`,
+              value: o.id,
+            }))}
             value={active?.id ?? (orders.length === 1 ? orders[0].id : "")}
-            onChange={(e) => {
-              select(e.target.value);
+            change={(v) => {
+              select(v);
               notify("");
               set("");
             }}
-          >
-            {orders.length > 1 && (
-              <option value="">选择订单（共 {orders.length} 单）</option>
-            )}
-            {orders.map((o) => (
-              <option key={o.id} value={o.id}>
-                {labels[o.status] ?? o.status} · {o.id}
-              </option>
-            ))}
-          </select>
-        </label>
+          />
+        </div>
       )}
       <div className="desk-links" role="group" aria-label="工作台业务">
         {sections.map(([name, value]) => (
-          <button
+          <Action
             type="button"
             key={name}
             aria-pressed={current === value}
             onClick={() => jump(value)}
           >
             {name}
-          </button>
+          </Action>
         ))}
       </div>
-      <label>
+      <div className="mobile-jump">
         选择业务
-        <select value="" onChange={(e) => jump(e.target.value)}>
-          <option value="">
-            {sections.find((s) => s[1] === current)?.[0] ?? "前往业务"}
-          </option>
-          {sections.map(([name, value]) => (
-            <option key={name} value={value}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <Choice
+          id="jump"
+          label="选择业务"
+          value=""
+          placeholder={
+            sections.find((s) => s[1] === current)?.[0] ?? "前往业务"
+          }
+          items={sections.map(([label, value]) => ({ label, value }))}
+          change={(v) => requestAnimationFrame(() => jump(v))}
+        />
+      </div>
       <span role="status">{status}</span>
     </div>
   );

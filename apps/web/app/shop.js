@@ -16,7 +16,7 @@ export function mountShop(root, ready, mark) {
     $("#result").textContent = intro;
     $("#camera").classList.remove("zoom");
   }
-  $("#reset").onclick = reset;
+  $("#reset").addEventListener("click", reset, { signal });
   function play(tool) {
     mark(tool === "plane" ? "刨削" : "定位");
     reset();
@@ -59,20 +59,20 @@ export function mountShop(root, ready, mark) {
   }
   root
     .querySelectorAll("[data-tool]")
-    .forEach((el) => (el.onclick = () => play(el.dataset.tool)));
+    .forEach((el) =>
+      el.addEventListener("click", () => play(el.dataset.tool), { signal }),
+    );
 
   function selectTool(name) {
     tools.forEach((el) =>
       el.setAttribute("aria-pressed", el.dataset.tool === name),
     );
   }
-  root
-    .querySelectorAll("[data-tool]")
-    .forEach((el) =>
-      el.addEventListener("click", () => selectTool(el.dataset.tool), {
-        signal,
-      }),
-    );
+  root.querySelectorAll("[data-tool]").forEach((el) =>
+    el.addEventListener("click", () => selectTool(el.dataset.tool), {
+      signal,
+    }),
+  );
 
   $("#reset").addEventListener("click", () => selectTool(null), { signal });
   const T = window.THREE,

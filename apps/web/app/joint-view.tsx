@@ -1,3 +1,4 @@
+import { Action } from "./ui/controls";
 import { useEffect, useRef } from "react";
 import { mountFit } from "./fit";
 import { joints } from "./knowledge";
@@ -8,12 +9,14 @@ export function JointView({
   selected,
   onChoose,
   preview,
+  allowed,
 }: {
   ready: boolean;
   mark: (x: string) => void;
   selected: number;
   onChoose: (i: number) => void;
   preview: boolean;
+  allowed?: number[];
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [name, principle, usage, check, size] = joints[selected] ?? joints[0];
@@ -50,25 +53,43 @@ export function JointView({
       draw(value);
     }
     slider.oninput = () => stop(slider.valueAsNumber);
-    el.querySelector<HTMLButtonElement>("#apart").onclick = () => stop(0);
-    el.querySelector<HTMLButtonElement>("#together").onclick = () => stop(100);
-    motion.onclick = () => {
-      const start = slider.valueAsNumber,
-        end = start === 100 ? 0 : 100;
-      if (frame) return stop(start);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-        return stop(end);
-      const now = performance.now();
-      function tick(time: number) {
-        const t = Math.min(1, (time - now) / 1300);
-        if (t === 1) return stop(end);
-        draw(start + (end - start) * t * t * (3 - 2 * t));
+    const controller = new AbortController();
+    const { signal } = controller;
+    el.querySelector<HTMLButtonElement>("#apart")?.addEventListener(
+      "click",
+      () => stop(0),
+      { signal },
+    );
+    el.querySelector<HTMLButtonElement>("#together")?.addEventListener(
+      "click",
+      () => stop(100),
+      { signal },
+    );
+    motion.addEventListener(
+      "click",
+      () => {
+        const start = slider.valueAsNumber,
+          end = start === 100 ? 0 : 100;
+        if (frame) return stop(start);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return stop(end);
+        const now = performance.now();
+        function tick(time: number) {
+          const t = Math.min(1, (time - now) / 1300);
+          if (t === 1) return stop(end);
+          draw(start + (end - start) * t * t * (3 - 2 * t));
+          frame = requestAnimationFrame(tick);
+        }
         frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
-    };
+      },
+      { signal },
+    );
     draw(0);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      controller.abort();
+      slider.oninput = null;
+      cancelAnimationFrame(frame);
+    };
   }, [selected, size]);
   useEffect(() => {
     const el = root.current;
@@ -81,16 +102,24 @@ export function JointView({
     <div ref={root} id="joints">
       <small>06　/　JOINERY</small>
       <h2>连接结构</h2>
-      <div id="jointTypes" hidden={selected === 3}>
+      <div id="jointTypes">
         {joints.map(([name], i) => (
-          <button
+          <Action
             key={name}
+            disabled={allowed !== undefined && !allowed.includes(i)}
             onClick={() => onChoose(i)}
             aria-pressed={selected === i}
           >
             {name}
-          </button>
+          </Action>
         ))}
+        <Action
+          disabled={allowed !== undefined && !allowed.includes(3)}
+          onClick={() => onChoose(3)}
+          aria-pressed={selected === 3}
+        >
+          拆装角码
+        </Action>
       </div>
       <div className="joint-layout" hidden={selected === 3}>
         <div>
@@ -161,9 +190,9 @@ export function JointView({
             id="assembly"
           />
           <div className="ends">
-            <button id="apart">拆开</button>
-            <button id="motion">播放组装</button>
-            <button id="together">合拢</button>
+            <Action id="apart">拆开</Action>
+            <Action id="motion">播放组装</Action>
+            <Action id="together">合拢</Action>
           </div>
         </div>
         <div aria-live="polite">
@@ -178,8 +207,9 @@ export function JointView({
       <div className="note">
         深棕色表示榫头或独立榫片。剖面用于理解装配方向，比例不作为开料尺寸。
       </div>
+      {!preview && <a href="#studio">去木工房练习</a>}
       <div id="hardware">
-        <details open={preview && selected === 3}>
+        <details open={selected === 3}>
           <summary>五金连接　/　拆装角码</summary>
           <svg viewBox="0 0 500 200" aria-label="角码与预埋螺母安装示意">
             <rect x="49" y="21" width="95" height="160" fill="#c29465" />

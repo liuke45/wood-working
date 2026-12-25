@@ -62,7 +62,16 @@ export function Production({
       <summary>
         生产工序 · {done}/9 · 共 {minutes} 分钟
       </summary>
-      <p>{steps.map((s, i) => (i < done ? "✓ " + s : s)).join(" → ")}</p>
+      <ol className="production-steps" aria-label="生产进度">
+        {steps.map((s, i) => (
+          <li key={s} aria-current={i === done ? "step" : undefined}>
+            <span>{s}</span>
+            <small>
+              {i < done ? "已完成" : i === done ? "当前工序" : "待进行"}
+            </small>
+          </li>
+        ))}
+      </ol>
       {order.status === "in_production" && (
         <>
           {!entries.length && (

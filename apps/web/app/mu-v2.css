@@ -74,12 +74,12 @@
   }
   main :is(h1, h2, h3, h4) {
     font-family: var(--serif);
-    font-weight: 540;
+    font-weight: 500;
   }
   main h2 {
     font-size: 34px;
     line-height: 48px;
-    letter-spacing: 0.045em;
+    letter-spacing: 0.02em;
   }
   main h3 {
     font-size: 22px;
@@ -92,7 +92,7 @@
       select
     ) {
     border: 1px solid #c6c8ba;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     min-height: 44px;
     padding: 8px 12px;
     max-width: 100%;
@@ -102,7 +102,7 @@
     background: var(--paper);
   }
   main button {
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     transition:
       background 0.22s,
       color 0.22s,
@@ -113,7 +113,7 @@
     color: white;
     padding: 11px 23px;
     min-height: 48px;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
   }
   main button.primary:hover:enabled {
     background: #304936;
@@ -149,7 +149,7 @@
     margin: 26px 0 12px;
     font-size: clamp(36px, 3.6vw, 60px);
     line-height: 1.31;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
   .hero .copy p {
@@ -221,7 +221,7 @@
     display: inline-block;
     width: 40px;
     height: 30px;
-    border-radius: 2px;
+    border-radius: var(--radius-tag);
     background: url(/mu-v2/0.webp) center/cover;
   }
   .hero .dot.walnut {
@@ -265,21 +265,6 @@
     inset: 12% 8% 2%;
     background: center/contain no-repeat;
     filter: drop-shadow(0 15px 8px #52341530);
-  }
-  .v-dims {
-    display: flex;
-    position: absolute;
-    bottom: 6%;
-    left: 0;
-    right: 0;
-    justify-content: center;
-    gap: 8px;
-  }
-  .v-dims span {
-    background: var(--paper);
-    padding: 4px 8px;
-    border-radius: 3px;
-    font-size: 14px;
   }
   main > .section {
     padding: 55px var(--pad) 41px;
@@ -334,7 +319,7 @@
   #desk .inventory,
   dialog {
     border-color: var(--line);
-    border-radius: 3px;
+    border-radius: var(--radius-control);
   }
   #desk .business-record {
     padding: 22px 0;
@@ -413,7 +398,7 @@
     overflow-x: auto;
   }
   #top nav a {
-    font-size: clamp(12px, 3.42vw, 15px);
+    font-size: 16px;
     min-width: max-content;
   }
   main .hero {
@@ -427,7 +412,8 @@
     max-width: none;
   }
   .hero .copy h1 {
-    font-size: clamp(28px, 7.8vw, 38px);
+    font-size: clamp(28px, 8.21vw, 38px);
+    line-height: 44px;
     margin: 10px 0 6px;
   }
   .hero .copy p {
@@ -521,5 +507,79 @@
 @media screen and (max-width: 850px) {
   .hero .room {
     height: clamp(310px, 86vw, 540px);
+  }
+}
+
+@media screen {
+  #top nav a,
+  main button,
+  body footer a {
+    font: 500 16px/24px var(--sans);
+    min-width: 44px;
+  }
+  #top nav a {
+    flex: none;
+  }
+  main button:active:enabled {
+    box-shadow: inset 0 0 0 2px var(--pine);
+  }
+  main .hero .controls button,
+  main .hero .copy .primary,
+  #works .controls button {
+    font: 500 16px/24px var(--sans);
+  }
+  main .hero .controls > button {
+    white-space: nowrap;
+  }
+  main .hero .copy h1 {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  main .hero .copy p {
+    font: 400 16px/26px var(--sans);
+  }
+  main .hero .v-pair button {
+    border-radius: var(--radius-control);
+  }
+  main .hero .v-pair button:after {
+    flex: none;
+  }
+  main :is(input, textarea, select):not([type="range"], [type="checkbox"]) {
+    font: 400 16px/26px var(--sans);
+  }
+  main .note,
+  main small:not(.brand small) {
+    font: 400 14px/22px var(--sans);
+    letter-spacing: normal;
+  }
+}
+@media screen and (max-width: 850px) {
+  #top nav {
+    scroll-padding-inline: 4px;
+    gap: 0;
+  }
+  #top nav a {
+    min-width: 44px;
+  }
+  header#top {
+    padding-inline: 8px;
+  }
+  main h2 {
+    font: 500 26px/36px var(--serif);
+  }
+  main .hero .controls > button {
+    gap: 6px;
+  }
+}
+@media screen and (max-width: 380px) {
+  main .hero .controls > button {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  main .hero .controls .dot {
+    width: 22px;
+  }
+  main .hero .controls > button[aria-pressed="true"]:after {
+    content: none;
   }
 }

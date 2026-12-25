@@ -1,0 +1,250 @@
+button.choice,
+.stepper,
+.memo {
+  background: #fffef9;
+  color: var(--ink);
+  border: 1px solid #c6c8ba;
+  border-radius: var(--radius-control);
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 12px;
+  font: inherit;
+}
+button.choice,
+.stepper,
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.choice i {
+  width: 32px;
+  height: 26px;
+  background: center/cover;
+  flex: none;
+}
+.choice span:first-of-type {
+  margin-right: auto;
+}
+.choice:hover,
+.choice[data-popup-open] {
+  border-color: var(--pine);
+  background: var(--oat);
+}
+.layer {
+  z-index: 30;
+  max-width: calc(100vw - 24px);
+}
+.popup {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-width: var(--anchor-width);
+  border-radius: var(--radius-preview);
+  box-shadow: 0 8px 24px #303e331c;
+}
+.list {
+  max-height: min(340px, calc(var(--available-height) - 4px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.option {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 7px 12px;
+}
+.option[data-selected] {
+  color: var(--pine);
+  font-weight: 600;
+}
+.option[data-highlighted] {
+  background: #e6ebdf;
+  outline: 1px solid var(--pine);
+  outline-offset: -1px;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 112px;
+  gap: 0 18px;
+  align-items: center;
+}
+.measure.measure label {
+  margin: 0;
+}
+.measure > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.measure > span input[id] {
+  width: 80px;
+  text-align: center;
+  padding: 6px;
+  font-size: 17px;
+  background: #fffef9;
+}
+.measure > span input[aria-invalid="true"] {
+  border-color: var(--rust);
+  background: #fff2e6;
+}
+.measure small {
+  grid-column: 2/-1;
+  color: var(--soft);
+  font: 14px/22px sans-serif;
+  letter-spacing: normal;
+}
+.measure:has([aria-invalid="true"]) small {
+  color: var(--rust);
+}
+.slider {
+  min-width: 0;
+}
+.rail {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  cursor: pointer;
+}
+.track {
+  width: 100%;
+  height: 4px;
+  background: #d6d8ce;
+  border-radius: 5px;
+}
+.fill,
+.thumb {
+  background: var(--pine);
+  border-radius: 12px;
+}
+.thumb {
+  width: 18px;
+  height: 18px;
+}
+.thumb:focus-within {
+  outline: 2px solid var(--pine);
+  outline-offset: 4px;
+}
+.stepper {
+  padding: 0;
+}
+.stepper button {
+  font-size: 20px;
+  width: 46px;
+  min-height: 44px;
+  padding: 0;
+}
+.stepper output {
+  text-align: center;
+}
+.memo {
+  min-height: 132px;
+  resize: vertical;
+  display: block;
+}
+@media (max-width: 600px) {
+  .measure {
+    gap: 0 10px;
+    grid-template-columns: 42px minmax(0, 1fr) 100px;
+  }
+  .measure > span input[id] {
+    width: 68px;
+  }
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: #1e261f61;
+  z-index: 35;
+}
+.sheet {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 36;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(560px, 92vw);
+  padding: 24px;
+  overflow: auto;
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+.sheet h2 {
+  font: 600 20px/30px var(--sans);
+  margin: 0;
+}
+.sheet button {
+  padding: 10px 12px;
+  margin: 4px 8px 4px 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+}
+.sheet .close {
+  float: right;
+  border: 0;
+}
+.sheet p {
+  margin-block: 16px;
+}
+.sheet .memo {
+  margin-top: 8px;
+}
+.sheet button:hover {
+  box-shadow: inset 0 -2px var(--pine);
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.choice[data-popup-open] .chevron {
+  transform: rotate(180deg);
+}
+button.choice,
+.sheet button,
+.stepper button {
+  font: 500 16px/24px var(--sans);
+  border-radius: var(--radius-control);
+}
+.sheet .memo,
+.option,
+.measure > span input[id] {
+  font: 400 16px/26px var(--sans);
+}
+.choice i {
+  border-radius: var(--radius-tag);
+}
+.stepper button:first-child {
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+.stepper button:last-child {
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+.sheet .close {
+  margin: 0;
+}
+.sheet button:active,
+.choice:active {
+  box-shadow: inset 0 0 0 2px var(--pine);
+}
+@media (max-width: 600px) {
+  .sheet h2 {
+    font: 600 18px/28px var(--sans);
+  }
+}
+
+.measure.measure label {
+  font: 500 14px/22px var(--sans);
+}
+.choice[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
