@@ -6,7 +6,7 @@
 
 ## 生产与经营 · 本轮补稿
 
-从「我的方案」进入工作台，用业务选择器切换。以下链接可直接查看每个模块的基准帧，切换状态可评审异常与恢复。对应[产品需求 §12.4–12.10、V27–V33](../../../docs/产品需求.md)和[双端出稿说明](../../../docs/UI设计出稿说明.md)。
+从「我的方案」进入工作台，用业务选择器切换。以下链接可直接查看每个模块的基准帧，切换状态可评审异常与恢复。对应[产品需求 §12.4–12.10、V27–V33](../../../docs/02-产品与业务/产品需求.md)和[双端出稿说明](../../../docs/03-设计规范/UI设计出稿说明.md)。
 
 | 模块 | 每端状态数 | 评审入口 | 重点操作 |
 |---|---:|---|---|
@@ -68,7 +68,7 @@
 
 ## 源稿、来源与验证
 
-- 本轮依据[出稿说明](../../../docs/UI设计出稿说明.md)、[产品需求](../../../docs/产品需求.md)、[设计规范](../../../docs/设计规范.md)，采用 [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) 的设计方法独立构图，未用旧页面截图或 v1 稿件出图。经营规则另核对项目源码、[API 契约](../../../docs/API契约.md)及[验收算例](../../../docs/运行与验收.md)。
+- 本轮依据[出稿说明](../../../docs/03-设计规范/UI设计出稿说明.md)、[产品需求](../../../docs/02-产品与业务/产品需求.md)、[设计规范](../../../docs/03-设计规范/设计规范.md)，采用 [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) 的设计方法独立构图，未用旧页面截图或 v1 稿件出图。经营规则另核对项目源码、[API 契约](../../../docs/06-接口与联调/API契约.md)及[验收算例](../../../docs/08-测试与验收/运行与验收.md)。
 - 可编辑源为 HTML、CSS、JS、Canvas 与 SVG。`frames.js` 管理帧名，`board.js` 管理导航和示例状态，`public.js`、`learning.js`、`studio.js`、`library.js` 分别定义四组画面。`style.css` 管理颜色、排版、断点和动效。家具由 `scene.js` 根据毫米参数投影，标注、控件与文字分层。
 - `assets/room.png`、`grain.png`、`workshop.png` 为 `myproxy/gpt-image-2.6` 独立生成的空房、六木样和木工房，WebP 为压缩或裁切版。均属概念素材。标题字体为 [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 子集，附 [OFL](assets/OFL.txt)。正文使用系统字体。
 - `business.js` 与 `business.css` 定义经营区共用控件及手机重排，`factory.js` 管理 C05–C07，`ledger.js` 管理 C08–C11。

@@ -22,7 +22,7 @@ def web(task: str) -> None:
 
 def api(module: str, *args: str) -> None:
     if not PYTHON.is_file():
-        raise SystemExit('Create apps/api/.venv first. See docs/运行与验收.md')
+        raise SystemExit('Create apps/api/.venv first. See docs/08-测试与验收/运行与验收.md')
     print(f'[api] {module}', *args, flush=True)
     run([PYTHON, '-m', module, *args], cwd=API, check=True)
 
@@ -37,7 +37,7 @@ def main() -> None:
         api('uvicorn', 'muxu_api.main:app', '--reload')
     elif task == 'postgres':
         if not os.environ.get('MUXU_TEST_POSTGRES_URL'):
-            raise SystemExit('Set MUXU_TEST_POSTGRES_URL first. See docs/运行与验收.md')
+            raise SystemExit('Set MUXU_TEST_POSTGRES_URL first. See docs/08-测试与验收/运行与验收.md')
         api('pytest', '-v', 'tests/postgres.py')
     if task in ('api', 'check'):
         api('ruff', 'check', '.')

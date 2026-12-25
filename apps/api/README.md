@@ -4,7 +4,7 @@ FastAPI + SQLAlchemy 2 + PostgreSQL。接口文档在启动后由 `/docs` 和 `/
 
 ## 本地启动
 
-按照[运行与验收 · API 开发](../../docs/运行与验收.md#api-开发)初始化虚拟环境、配置与数据库。之后在仓库根目录执行 `python scripts/muxu.py serve`。
+按照[运行与验收 · API 开发](../../docs/08-测试与验收/运行与验收.md#api-开发)初始化虚拟环境、配置与数据库。之后在仓库根目录执行 `python scripts/muxu.py serve`。
 
 健康检查：`GET http://127.0.0.1:8000/health`。交互式 API：`http://127.0.0.1:8000/docs`。
 
