@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { works } from "./works";
+import { Action } from "./ui/controls";
 
 export type PickWork = (
   index: number,
@@ -24,25 +25,25 @@ export function Finish({
 }) {
   return (
     <div className="controls">
-      <button aria-pressed={!dark} onClick={() => setDark(false)}>
+      <Action aria-pressed={!dark} onClick={() => setDark(false)}>
         <i className="dot" />
         白橡木
-      </button>
-      <button aria-pressed={dark} onClick={() => setDark(true)}>
+      </Action>
+      <Action aria-pressed={dark} onClick={() => setDark(true)}>
         <i className="dot walnut" />
         黑胡桃木
-      </button>
+      </Action>
       <div className="v-pair">
-        <button aria-pressed={!bare} onClick={toggle}>
+        <Action aria-pressed={!bare} onClick={toggle}>
           下层板
-        </button>{" "}
-        <button
+        </Action>{" "}
+        <Action
           className="measure"
           aria-pressed={measure}
           onClick={() => setMeasure(!measure)}
         >
           显示尺寸
-        </button>
+        </Action>
       </div>
     </div>
   );
@@ -75,9 +76,9 @@ export function Hero({ choose }: { choose: PickWork }) {
           setMeasure={setMeasure}
           toggle={() => setBare(!bare)}
         />
-        <button className="primary" onClick={() => choose(0, +dark, +!bare)}>
+        <Action className="primary" onClick={() => choose(0, +dark, +!bare)}>
           带入自由设计
-        </button>
+        </Action>
       </div>
       <div
         className={
@@ -110,20 +111,20 @@ export function Gallery({ choose }: { choose: PickWork }) {
       <h2>家具图录</h2>
       <div className="controls">
         {["全部", ...new Set(works.map((w) => w.space))].map((name) => (
-          <button
+          <Action
             key={name}
             onClick={() => setSpace(name)}
             aria-pressed={space === name}
           >
             {name}
-          </button>
+          </Action>
         ))}
       </div>
       <div className="grid">
         {works.map(({ name, space: place, w, d, h }, index) => {
           if (space !== "全部" && place !== space) return null;
           return (
-            <button key={name} className="tile" onClick={() => choose(index)}>
+            <Action key={name} className="tile" onClick={() => choose(index)}>
               <svg viewBox="0 0 320 270" aria-hidden="true">
                 <image
                   href={
@@ -142,7 +143,7 @@ export function Gallery({ choose }: { choose: PickWork }) {
               <span className="note">
                 {place}　{w} × {d} × {h}
               </span>
-            </button>
+            </Action>
           );
         })}
       </div>
@@ -150,7 +151,7 @@ export function Gallery({ choose }: { choose: PickWork }) {
   );
 }
 
-function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
+export function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
   const [attempt, retry] = useState(0);
   const [state, set] = useState<"loading" | "ready" | "failed">("loading");
   const label =
@@ -164,6 +165,16 @@ function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
     Number(!bare) +
     ".webp" +
     (attempt ? "?retry=" + attempt : "");
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => set("ready");
+    image.onerror = () => set("failed");
+    image.src = src;
+    return () => {
+      image.onload = null;
+      image.onerror = null;
+    };
+  }, [src]);
   return (
     <>
       <div
@@ -176,15 +187,6 @@ function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
             : undefined
         }
       >
-        <svg className="model-loader" aria-hidden="true" key={src}>
-          <image
-            href={src}
-            width="1"
-            height="1"
-            onLoad={() => set("ready")}
-            onError={() => set("failed")}
-          />
-        </svg>
         {state === "failed" && (
           <svg
             viewBox="0 0 400 400"
@@ -207,7 +209,7 @@ function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
           ) : (
             <>
               图片未能加载，已显示结构示意图。
-              <button
+              <Action
                 type="button"
                 onClick={() => {
                   set("loading");
@@ -215,7 +217,7 @@ function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
                 }}
               >
                 重试加载
-              </button>
+              </Action>
             </>
           )}
         </div>

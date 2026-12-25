@@ -1,0 +1,87 @@
+{
+  "app/board-options.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "app/costs.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "app/cut-preview.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "app/design-studio.tsx": {
+    "no-restricted-syntax": {
+      "count": 18
+    }
+  },
+  "app/desk-navigation.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "app/finance.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
+  "app/inventory.tsx": {
+    "no-restricted-syntax": {
+      "count": 31
+    }
+  },
+  "app/joint-view.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "app/mixed-view.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "app/monthly.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "app/outlays.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "app/payments.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "app/production.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "app/records.tsx": {
+    "no-restricted-syntax": {
+      "count": 32
+    }
+  },
+  "app/remnants.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "app/scene.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "app/workshop.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  }
+}

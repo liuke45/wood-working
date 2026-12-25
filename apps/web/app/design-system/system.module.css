@@ -1,0 +1,117 @@
+.system {
+  max-width: 1320px;
+  padding: 32px var(--gutter) 80px;
+  margin: auto;
+}
+.system h1 {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.system h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule);
+}
+.palette > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: end;
+  justify-content: space-between;
+  padding: 16px;
+  min-height: 110px;
+}
+.palette code {
+  font: 13px/2 monospace;
+}
+.sample {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 0;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.sample a {
+  margin-top: 20px;
+}
+.sample :global(.controls) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sample :global(.v-pair) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-basis: 100%;
+}
+.sample :global(.controls) button {
+  position: static;
+  min-height: 44px;
+  min-width: 100px;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sample :global(.controls) button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--oat);
+}
+.sample :global(.controls) button:hover {
+  border-color: currentColor;
+}
+.sample :global(.controls) button:active {
+  background: var(--rule);
+}
+.preview {
+  background: var(--oat);
+  position: relative;
+  aspect-ratio: 5/4;
+  isolation: isolate;
+}
+.preview :global(.v-model) {
+  position: absolute;
+  transform: none;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: center / contain no-repeat;
+}
+.dimensions {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 8px 14px;
+  background: var(--paper);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .palette {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .palette > div {
+    min-height: 84px;
+    padding: 12px;
+  }
+  .sample {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 0;
+  }
+}

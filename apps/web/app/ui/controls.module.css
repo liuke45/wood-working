@@ -1,0 +1,42 @@
+.setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.track {
+  padding: 4px;
+  border-radius: 16px;
+  background: #75776b;
+  width: 42px;
+  transition: background var(--quick);
+}
+.thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform var(--quick);
+}
+.setting[data-checked] .track {
+  background: var(--ink);
+}
+.setting[data-checked] .thumb {
+  transform: translateX(18px);
+}
+.setting:hover .track {
+  box-shadow: 0 0 0 3px var(--oat);
+}
+.setting:active .track {
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}
