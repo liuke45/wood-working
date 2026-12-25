@@ -1,0 +1,525 @@
+@font-face {
+  font-family: MuSerif;
+  src: url(/mu-v2/MuSerif.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --paper: #faf9f5;
+  --oat: #eeebe2;
+  --ink: #303e33;
+  --soft: #606455;
+  --pine: #405646;
+  --rust: #894721;
+  --line: #d9d8cf;
+  --pad: clamp(20px, 6vw, 106px);
+  --serif: MuSerif, "Songti SC", SimSun, serif;
+}
+
+@media screen {
+  body {
+    font:
+      16px/1.625 "Noto Sans SC",
+      "Microsoft YaHei",
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  header#top,
+  body > main,
+  body > footer {
+    max-width: 1800px;
+    margin-inline: auto;
+  }
+  header#top {
+    padding: 0 var(--pad);
+    min-height: 88px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  #top .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 630 28px var(--serif);
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+  #top .brand svg {
+    width: 37px;
+    height: 37px;
+  }
+  #top .brand small {
+    margin: 6px 0 0;
+    font: 500 12px Georgia;
+    letter-spacing: 0.24em;
+  }
+  #top nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2.65vw, 50px);
+  }
+  #top nav a {
+    font-size: 16px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 1px;
+    white-space: nowrap;
+  }
+  #top nav a:hover,
+  #top nav a:focus-visible {
+    box-shadow: inset 0 -2px var(--pine);
+  }
+  main :is(h1, h2, h3, h4) {
+    font-family: var(--serif);
+    font-weight: 540;
+  }
+  main h2 {
+    font-size: 34px;
+    line-height: 48px;
+    letter-spacing: 0.045em;
+  }
+  main h3 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+  main
+    :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea,
+      select
+    ) {
+    border: 1px solid #c6c8ba;
+    border-radius: 3px;
+    min-height: 44px;
+    padding: 8px 12px;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  main button {
+    border-radius: 3px;
+    transition:
+      background 0.22s,
+      color 0.22s,
+      border-color 0.22s;
+  }
+  main button.primary {
+    background: var(--pine);
+    color: white;
+    padding: 11px 23px;
+    min-height: 48px;
+    border-radius: 3px;
+  }
+  main button.primary:hover:enabled {
+    background: #304936;
+  }
+  main button:disabled {
+    opacity: 0.52;
+    cursor: default;
+  }
+  body :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid #647f56;
+    outline-offset: 3px;
+  }
+  main .hero {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    min-height: clamp(660px, calc(100svh - 88px), 960px);
+    height: auto;
+    padding: 0;
+    gap: 0;
+    background: var(--paper);
+  }
+  .hero .copy {
+    padding: 50px 3vw 60px var(--pad);
+    align-self: center;
+    width: auto;
+    min-width: 0;
+  }
+  .hero .copy > * {
+    max-width: 406px;
+  }
+  .hero .copy h1 {
+    max-width: none;
+    margin: 26px 0 12px;
+    font-size: clamp(36px, 3.6vw, 60px);
+    line-height: 1.31;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+  }
+  .hero .copy p {
+    font-size: 18px;
+    margin: 0 0 36px;
+    color: var(--soft);
+  }
+  .v-caption {
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.09em;
+    gap: 12px;
+  }
+  .v-caption i {
+    width: 32px;
+    height: 2px;
+    background: #a5794d;
+  }
+  .v-caption span {
+    font-size: 13px;
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+    color: var(--soft);
+  }
+  .v-size {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    border-top: 1px solid var(--line);
+    padding-block: 19px;
+  }
+  .v-size small {
+    margin-left: auto;
+    font: 14px/22px sans-serif;
+    color: var(--soft);
+    letter-spacing: normal;
+  }
+  .hero .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 0 18px;
+  }
+  .hero .controls button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    position: static;
+  }
+  .hero .controls > button {
+    flex: 1;
+  }
+  .hero .controls > button[aria-pressed="true"] {
+    border-color: var(--pine);
+    background: #eaeee5;
+    color: var(--ink);
+  }
+  .hero .controls > button[aria-pressed="true"]:after {
+    content: "✓";
+  }
+  .hero .dot {
+    display: inline-block;
+    width: 40px;
+    height: 30px;
+    border-radius: 2px;
+    background: url(/mu-v2/0.webp) center/cover;
+  }
+  .hero .dot.walnut {
+    background-image: url(/mu-v2/1.webp);
+  }
+  .v-pair {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: space-between;
+    border-block: 1px solid var(--line);
+  }
+  .hero .v-pair button {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .v-pair button:after {
+    content: "";
+    height: 24px;
+    width: 44px;
+    background: radial-gradient(circle at 12px 12px, white 8px, transparent 9px)
+      #93998e;
+    border-radius: 16px;
+  }
+  .v-pair button[aria-pressed="true"]:after {
+    background: radial-gradient(circle at 32px 12px, white 8px, transparent 9px)
+      var(--pine);
+  }
+  .hero .primary {
+    width: 100%;
+  }
+  .hero .room {
+    position: relative;
+    align-self: stretch;
+    min-width: 0;
+    background: url(/mu-v2/room.webp) center/cover;
+    overflow: hidden;
+  }
+  .v-model {
+    position: absolute;
+    inset: 12% 8% 2%;
+    background: center/contain no-repeat;
+    filter: drop-shadow(0 15px 8px #52341530);
+  }
+  .v-dims {
+    display: flex;
+    position: absolute;
+    bottom: 6%;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    gap: 8px;
+  }
+  .v-dims span {
+    background: var(--paper);
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  main > .section {
+    padding: 55px var(--pad) 41px;
+    border-top: 1px solid var(--line);
+  }
+  #works .controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 18px 0 24px;
+  }
+  #works .controls button {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    min-height: 44px;
+    padding: 8px 2px;
+    color: var(--ink);
+  }
+  #works .controls button[aria-pressed="true"] {
+    box-shadow: inset 0 -2px var(--pine);
+  }
+  #works .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  #works .tile {
+    text-align: left;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+  }
+  #works .tile svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--oat);
+    margin-bottom: 14px;
+  }
+  #works .tile:hover svg {
+    background: #e9e5da;
+  }
+  #works .tile b {
+    font: 540 22px/32px var(--serif);
+  }
+  #design .params,
+  #desk .business-record,
+  #desk .production,
+  #desk .inventory,
+  dialog {
+    border-color: var(--line);
+    border-radius: 3px;
+  }
+  #desk .business-record {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  #desk :is(.business-orders, .business-customers, .business-inquiries) {
+    border-top: 1px solid var(--line);
+    padding-block: 26px;
+  }
+  #desk .production > summary {
+    min-height: 44px;
+    padding: 10px 0;
+    font-weight: 550;
+  }
+  #desk :is(.business-record, .production) p,
+  #notes p,
+  #woods p,
+  #joints p {
+    color: var(--soft);
+  }
+  #design .samples button[aria-pressed="true"],
+  #woods button[aria-pressed="true"],
+  #joints button[aria-pressed="true"] {
+    outline: 1px solid var(--pine);
+    outline-offset: 2px;
+  }
+  dialog {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: rgb(30 38 31/0.38);
+  }
+}
+@media screen and (max-width: 1050px) {
+  .hero .copy h1 {
+    font-size: 3.4vw;
+  }
+  .hero .copy {
+    padding-left: 4vw;
+  }
+  .hero .controls {
+    gap: 6px;
+  }
+  .hero .controls button {
+    font-size: 14px;
+  }
+  .v-size {
+    gap: 6px;
+  }
+  .v-size small {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 850px) {
+  header#top {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    height: auto;
+    padding: 8px var(--pad) 0;
+  }
+  #top .brand {
+    font-size: 23px;
+    min-height: 40px;
+  }
+  #top .brand svg {
+    width: 29px;
+    height: 29px;
+  }
+  #top nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    overflow-x: auto;
+  }
+  #top nav a {
+    font-size: clamp(12px, 3.42vw, 15px);
+    min-width: max-content;
+  }
+  main .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .hero .copy {
+    padding: 22px var(--pad);
+  }
+  .hero .copy > * {
+    max-width: none;
+  }
+  .hero .copy h1 {
+    font-size: clamp(28px, 7.8vw, 38px);
+    margin: 10px 0 6px;
+  }
+  .hero .copy p {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .hero .room {
+    height: clamp(310px, 86vw, 540px);
+    min-height: 0;
+  }
+  .hero .controls {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hero .controls > button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px;
+    font-size: 14px;
+  }
+  .hero .dot {
+    width: 32px;
+    height: 26px;
+  }
+  .v-size {
+    padding-block: 10px;
+    font-size: 18px;
+  }
+  main > .section {
+    padding: 32px var(--pad);
+  }
+  main h2 {
+    font-size: 27px;
+    line-height: 39px;
+  }
+  #works .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  #works .controls {
+    gap: 12px;
+    margin: 12px 0 16px;
+  }
+  #works .tile b {
+    font-size: 17px;
+  }
+  #works .tile svg {
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main button {
+    transition: none;
+  }
+}
+
+@media screen {
+  .hero .v-pair .measure {
+    position: static;
+    transform: none;
+    margin: 0;
+    width: auto;
+    opacity: 1;
+  }
+  .hero .v-pair button {
+    display: inline-flex;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+  .hero .controls .v-pair {
+    width: 100%;
+  }
+  .hero .copy .primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero .room {
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+  }
+  .hero .room .v-model {
+    pointer-events: none;
+  }
+  .hero .room:has(.v-model)::before,
+  .hero .room:has(.v-model)::after {
+    content: none;
+  }
+}
+@media screen and (max-width: 850px) {
+  .hero .room {
+    height: clamp(310px, 86vw, 540px);
+  }
+}

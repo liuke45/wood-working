@@ -1,0 +1,10 @@
+:root {
+  --paper: #faf9f5;
+  --ink: #303e33;
+  --oat: #eeebe2;
+  --rule: #d9d7cd;
+  --gutter: clamp(20px, 6vw, 106px);
+  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --quick: 220ms;
+  --slow: 650ms;
+}

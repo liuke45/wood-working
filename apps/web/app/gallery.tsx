@@ -1,0 +1,225 @@
+"use client";
+import { useState } from "react";
+import { works } from "./works";
+
+export type PickWork = (
+  index: number,
+  species?: number,
+  shelves?: number,
+) => void;
+export function Finish({
+  dark,
+  setDark,
+  bare,
+  toggle,
+  measure,
+  setMeasure,
+}: {
+  dark: boolean;
+  setDark: (d: boolean) => void;
+  bare: boolean;
+  toggle: () => void;
+  measure: boolean;
+  setMeasure: (next: boolean) => void;
+}) {
+  return (
+    <div className="controls">
+      <button aria-pressed={!dark} onClick={() => setDark(false)}>
+        <i className="dot" />
+        白橡木
+      </button>
+      <button aria-pressed={dark} onClick={() => setDark(true)}>
+        <i className="dot walnut" />
+        黑胡桃木
+      </button>
+      <div className="v-pair">
+        <button aria-pressed={!bare} onClick={toggle}>
+          下层板
+        </button>{" "}
+        <button
+          className="measure"
+          aria-pressed={measure}
+          onClick={() => setMeasure(!measure)}
+        >
+          显示尺寸
+        </button>
+      </div>
+    </div>
+  );
+}
+export function Hero({ choose }: { choose: PickWork }) {
+  const [dark, setDark] = useState(false),
+    [bare, setBare] = useState(false),
+    [measure, setMeasure] = useState(false);
+  return (
+    <section className="hero">
+      <div className="copy">
+        <div className="v-caption">
+          <i />
+          窗边几<span>概念设计</span>
+        </div>
+        <h1>给窗边留一张小几</h1>
+        <p>
+          {bare
+            ? "留出下方空间，让桌面更轻巧。"
+            : "把书放在下层，桌面留给一杯茶。"}
+        </p>
+        <div className="v-size">
+          420 × 320 × 480 mm<small>宽 × 深 × 高</small>
+        </div>
+        <Finish
+          dark={dark}
+          setDark={setDark}
+          bare={bare}
+          measure={measure}
+          setMeasure={setMeasure}
+          toggle={() => setBare(!bare)}
+        />
+        <button className="primary" onClick={() => choose(0, +dark, +!bare)}>
+          带入自由设计
+        </button>
+      </div>
+      <div
+        className={
+          "room " +
+          (dark ? "dark " : "") +
+          (bare ? "bare " : "") +
+          (measure ? "measured" : "")
+        }
+      >
+        <HeroModel
+          key={Number(dark) * 2 + Number(bare)}
+          dark={dark}
+          bare={bare}
+        />
+        {measure && (
+          <div className="v-dims">
+            <span>宽 420 mm</span>
+            <span>深 320 mm</span>
+            <span>高 480 mm</span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+export function Gallery({ choose }: { choose: PickWork }) {
+  const [space, setSpace] = useState("全部");
+  return (
+    <section id="works" className="section">
+      <h2>家具图录</h2>
+      <div className="controls">
+        {["全部", ...new Set(works.map((w) => w.space))].map((name) => (
+          <button
+            key={name}
+            onClick={() => setSpace(name)}
+            aria-pressed={space === name}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="grid">
+        {works.map(({ name, space: place, w, d, h }, index) => {
+          if (space !== "全部" && place !== space) return null;
+          return (
+            <button key={name} className="tile" onClick={() => choose(index)}>
+              <svg viewBox="0 0 320 270" aria-hidden="true">
+                <image
+                  href={
+                    index
+                      ? "/mu-v2/work-" + index + ".webp"
+                      : "/mu-v2/side-0-1.webp"
+                  }
+                  x="25"
+                  width="270"
+                  height="270"
+                />
+              </svg>
+              <span className="row">
+                <h3>{name}</h3>↗
+              </span>
+              <span className="note">
+                {place}　{w} × {d} × {h}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function HeroModel({ dark, bare }: { dark: boolean; bare: boolean }) {
+  const [attempt, retry] = useState(0);
+  const [state, set] = useState<"loading" | "ready" | "failed">("loading");
+  const label =
+    (dark ? "黑胡桃木" : "白橡木") +
+    "窗边几，" +
+    (bare ? "无层板" : "带下层板");
+  const src =
+    "/mu-v2/side-" +
+    Number(dark) +
+    "-" +
+    Number(!bare) +
+    ".webp" +
+    (attempt ? "?retry=" + attempt : "");
+  return (
+    <>
+      <div
+        className="v-model"
+        role="img"
+        aria-label={label}
+        style={
+          state === "ready"
+            ? { backgroundImage: "url(" + src + ")" }
+            : undefined
+        }
+      >
+        <svg className="model-loader" aria-hidden="true" key={src}>
+          <image
+            href={src}
+            width="1"
+            height="1"
+            onLoad={() => set("ready")}
+            onError={() => set("failed")}
+          />
+        </svg>
+        {state === "failed" && (
+          <svg
+            viewBox="0 0 400 400"
+            className="side-drawing"
+            aria-hidden="true"
+            fill={dark ? "#684331" : "#d6ac77"}
+            stroke={dark ? "#39271f" : "#765438"}
+            strokeWidth="2"
+          >
+            <path d="M94 135v182l12 4V136M289 137v184l12-4V126M158 94v165l12 4V94M342 94v164l12-4V94" />
+            {!bare && <path d="M100 266l62-53h186l-53 53H100v8h195l53-53v-8" />}
+            <path d="M72 132l75-62h223l-62 62H72v14h236l62-62V70M308 132v14" />
+          </svg>
+        )}
+      </div>
+      {state !== "ready" && (
+        <div className="model-notice" role="status">
+          {state === "loading" ? (
+            "正在载入窗边几…"
+          ) : (
+            <>
+              图片未能加载，已显示结构示意图。
+              <button
+                type="button"
+                onClick={() => {
+                  set("loading");
+                  retry((n) => n + 1);
+                }}
+              >
+                重试加载
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

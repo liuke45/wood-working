@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>木序 · 全项目设计稿 v2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #e7e7df;
+      color: #303e33;
+      font:
+        15px/1.55 "Noto Sans SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    header,
+    section,
+    .tools,
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .head,
+    header {
+      justify-content: space-between;
+    }
+    header {
+      padding: 14px 3vw;
+      background: #faf9f5;
+      border-bottom: 1px solid #d9d8cf;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font-family: SimSun, serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 24px;
+    }
+    h1 span {
+      font: 14px Georgia;
+      letter-spacing: 0.18em;
+    }
+    small,
+    p {
+      font-size: 14px;
+      color: #606455;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 212px 1fr;
+    }
+    aside {
+      background: #faf9f5;
+      padding: 14px 20px 40px;
+      min-height: 100vh;
+    }
+    aside small {
+      display: block;
+      margin: 16px 10px 4px;
+      font-weight: 600;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      border: 1px solid transparent;
+      background: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+    aside a {
+      display: flex;
+      justify-content: start;
+      gap: 8px;
+    }
+    aside span {
+      font: 12px monospace;
+      width: 40px;
+    }
+    a:hover,
+    button:hover {
+      background: #eeebe2;
+    }
+    select,
+    .tools a {
+      background: #faf9f5;
+      border-color: #c8cabe;
+    }
+    a[aria-current],
+    button[aria-pressed="true"],
+    .tools .primary {
+      background: #405646;
+      color: #fff;
+    }
+    .tools {
+      gap: 6px;
+    }
+    article {
+      padding: 24px 3vw;
+      min-width: 0;
+    }
+    .head {
+      margin-bottom: 10px;
+    }
+    .head h2 {
+      font-size: 22px;
+    }
+    .head select {
+      max-width: 100%;
+    }
+    section {
+      margin: 10px 0 20px;
+      gap: 5px;
+    }
+    section button {
+      padding: 4px 10px;
+    }
+    figure {
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 2px 16px #303e331a;
+    }
+    img {
+      width: 100%;
+      display: block;
+    }
+    #fold {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px dashed #894721b0;
+      aspect-ratio: 1440/900;
+      pointer-events: none;
+    }
+    #fold span {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: #894721;
+      color: white;
+      font-size: 12px;
+      padding: 2px 8px;
+    }
+    #fold[hidden],
+    #jump {
+      display: none;
+    }
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      color: #606455;
+      font-size: 13px;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #894721;
+      outline-offset: 2px;
+    }
+    @media (max-width: 960px) {
+      aside {
+        display: none;
+      }
+      main {
+        display: block;
+      }
+      #jump {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      header {
+        padding: 12px 16px;
+        gap: 8px;
+      }
+      article {
+        padding: 16px 12px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      header small {
+        display: none;
+      }
+      .tools {
+        gap: 4px;
+      }
+      .tools > * {
+        padding: 6px 9px;
+      }
+      section {
+        gap: 0;
+        margin: 8px 0 14px;
+      }
+      section button {
+        font-size: 14px;
+      }
+      p {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>
+    <h1>木序 <span>MU XU / 02</span>　<small>全项目界面设计稿</small></h1>
+    <div class="tools">
+      <button id="d">桌面</button><button id="m">手机</button
+      ><a id="png" target="_blank">原图 ↗</a
+      ><a id="try" class="primary" target="_blank">点击演示 ↗</a>
+    </div>
+  </header>
+  <main>
+    <aside></aside>
+    <article>
+      <select id="jump" aria-label="选择画板"></select>
+      <div class="head">
+        <h2></h2>
+        <div class="tools">
+          <button id="toggle">首屏折线</button
+          ><button id="prev" aria-label="上一帧">←</button
+          ><button id="next" aria-label="下一帧">→</button>
+        </div>
+      </div>
+      <p></p>
+      <section aria-label="状态"></section>
+      <figure>
+        <img alt="" />
+        <div id="fold" hidden><span></span></div>
+      </figure>
+      <footer>演示数据仅供评审 · 点击演示可操作，刷新后复原</footer>
+    </article>
+  </main>
+  <script src="frames.js"></script>
+  <script>
+    const $ = (q) => document.querySelector(q),
+      group = {
+        A01: "展厅与设计",
+        B01: "木工研习",
+        C01: "账户与工作台",
+        C05: "生产与经营",
+        UI: "交付参考",
+      },
+      ids = Object.keys(boards),
+      notes = [
+        "切换木色、层板和尺寸，再带入自由设计。手机将操作放在场景上方。",
+        "按空间筛选并选作品；从设计器返回时沿用筛选。三列在手机上变为两列。",
+        "调整尺寸后查看用料、保存或咨询。手机先看模型，范围和错误紧随输入。",
+        "复核部件再导出或保存；返回设计器继续调整。手机合并长宽厚三列。",
+        "下载到本地或登录后提交。关闭回到设计器，失败保留原文。",
+        "取工具、看特写，再归位或记录手记。手机将练习说明放在画面下方。",
+        "选择两种木材并排比较；应用后仅变更设计器木种。手机按字段对齐。",
+        "调整榫厚试装，过紧时复位，再去木工房。手机先展示剖面。",
+        "输入手记，保存后查看历史。手机将保存反馈放在按钮旁。",
+        "重新编辑或登录进入工作台。手机先说明保存范围，冲突可保留副本。",
+        "关联客户、记录沟通，再打开内部报价。手机依次展开客户和咨询。",
+        "保存草稿，线下核对后确认建单。合计紧邻操作，未保存时禁止建单。",
+        "先预留 3 件，采购入库 1 件再预留。手机按材料排列，数量同行。",
+        "开工领料、登记交付和退库。手机先显示阶段，再核对独立板材流水。",
+        "按板核对坐标和避让区，保存后补差预留。手机按板切换，图下列尺寸；余料另按实测登记。",
+        "分次领料，依序登记工时，返工后复检。手机先显示剩余预留与当前步骤，交付后回订单。",
+        "核实领料价、抵扣和工时，再保存成本。手机先读毛利与预算偏差，再看成本构成和输入。",
+        "按批次付款，经营支出单列。手机先看未付上限，供应商退回转资金与对账。",
+        "登记定金、进度款、尾款或退款。手机先列净收和应收，日期与金额紧邻；冲销去对账。",
+        "核对余额与临期款项，选择流水调整归属或按原日冲销。手机先处理所选任务，再查流水。",
+        "选择北京时间月份，核对完工与实际收付两套口径，导出 CSV。手机顺排经营、账户和现金流。",
+        "查看字体、色板、木纹、组件与操作反馈。",
+        "可在演示稿中打开相应的错误状态，查看恢复入口。",
+        "连续滚动查看八个公开区块。用料和咨询从自由设计打开，工作台从我的方案进入。",
+      ];
+    let id,
+      f,
+      mode,
+      showFold = false;
+    function jump(key, n = 0, device = mode) {
+      location.hash = [key, n, device].join("/");
+    }
+    function display() {
+      const [code, num, device] = location.hash.slice(1).split("/");
+      id = boards[code] ? code : "A01";
+      f = +num >= 0 && +num < boards[id].length - 1 ? +num : 0;
+      mode = ["D", "M"].includes(device)
+        ? device
+        : innerWidth < 740
+          ? "M"
+          : "D";
+      const mobile = mode === "M",
+        [title, ...states] = boards[id];
+      $("aside").innerHTML = ids
+        .map(
+          (k) =>
+            (group[k] ? `<small>${group[k]}</small>` : "") +
+            `<a href="#${k}/0/${mode}" ${id === k ? 'aria-current="page"' : ""}><span>${k}</span>${boards[k][0]}</a>`,
+        )
+        .join("");
+      $("#jump").innerHTML = ids
+        .map(
+          (k) =>
+            `<option value="${k}" ${id === k ? "selected" : ""}>${k} · ${boards[k][0]}</option>`,
+        )
+        .join("");
+      $("h2").textContent = `${id} · ${title}`;
+      $("p").textContent = notes[ids.indexOf(id)];
+      $("section").innerHTML = states
+        .map(
+          (l, n) =>
+            `<button aria-pressed="${f === n}" data-n="${n}">${l}</button>`,
+        )
+        .join("");
+      for (const m of ["D", "M"])
+        $("#" + m.toLowerCase()).setAttribute("aria-pressed", mode === m);
+      const src = `boards/${mode}/${mode}-${id}-${states[f]}.png`;
+      $("figure").style.maxWidth = mobile ? "390px" : "1440px";
+      $("img").src = src;
+      $("img").alt = title + " · " + states[f];
+      $("#png").href = src;
+      $("#try").href = `board.html?id=${id}&f=${f}`;
+      $("#fold").style.aspectRatio = mobile ? "390/844" : "1440/900";
+      $("#fold span").textContent = mobile ? "844 px" : "900 px";
+      $("#prev").onclick = () =>
+        f
+          ? jump(id, f - 1)
+          : jump(ids[(ids.indexOf(id) + ids.length - 1) % ids.length]);
+      $("#next").onclick = () =>
+        f + 1 < states.length
+          ? jump(id, f + 1)
+          : jump(ids[(ids.indexOf(id) + 1) % ids.length]);
+      window.scrollTo(0, 0);
+    }
+    $("#d").onclick = () => jump(id, f, "D");
+    $("#m").onclick = () => jump(id, f, "M");
+    $("#jump").onchange = (e) => jump(e.target.value);
+    $("section").onclick = (e) => {
+      if (e.target.dataset.n) jump(id, +e.target.dataset.n);
+    };
+    $("#toggle").onclick = () => {
+      $("#fold").hidden = showFold;
+      showFold = !showFold;
+      $("#toggle").setAttribute("aria-pressed", showFold);
+    };
+    window.onhashchange = display;
+    display();
+  </script>
+</html>

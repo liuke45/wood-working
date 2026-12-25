@@ -1,0 +1,715 @@
+/* 正式组件使用画板的网格与间距；模型、表单和业务状态由 React 管理。 */
+@media screen {
+  main :is(#design, #studio, #woods, #joints, #notes, #desk) {
+    box-sizing: border-box;
+    max-width: 1800px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 55px var(--pad) 41px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    scroll-margin-top: 12px;
+  }
+  main #library {
+    display: block;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    background: transparent;
+  }
+  main
+    :is(#design, #studio, #woods, #joints, #notes, #desk)
+    > small:first-child {
+    display: none;
+  }
+  main :is(#design, #studio, #woods, #joints, #notes, #desk) h2 {
+    margin: 0 0 24px;
+    font: 540 34px/48px var(--serif);
+    letter-spacing: 0.045em;
+  }
+  #design #product {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    font: 16px/26px inherit;
+    color: var(--soft);
+    font-size: 16px;
+  }
+  .studio-title {
+    font: 540 34px/48px var(--serif);
+    color: var(--ink);
+  }
+  #design .config {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: clamp(30px, 4vw, 80px);
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+    gap: clamp(26px, 4vw, 70px);
+    align-items: start;
+  }
+  #design .config > * {
+    min-width: 0;
+  }
+  #design .params {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  #design .params > label,
+  #design #sizes > label {
+    min-height: 54px;
+    align-items: center;
+  }
+  #design .params :is(select, input) {
+    border-radius: 3px;
+  }
+  #design #structure {
+    padding: 14px 16px;
+    background: var(--oat);
+    border-left: 3px solid var(--pine);
+    margin-top: 16px;
+  }
+  #design .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-block: 1px solid var(--line);
+    padding: 18px 0;
+    margin: 24px 0;
+    background: transparent;
+  }
+  #design #total {
+    font: 540 26px/36px var(--serif);
+  }
+  #design :is(#save, #ask, #print, #export) {
+    min-height: 46px;
+    padding-inline: 18px;
+  }
+  #design #bill {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  #bill > summary {
+    font: 540 20px/32px var(--serif);
+    padding: 12px 0;
+  }
+  #parts {
+    max-width: 100%;
+    overflow: auto;
+  }
+  #inquiry {
+    width: min(560px, calc(100vw - 32px));
+    max-height: 90svh;
+    overflow: auto;
+    padding: clamp(20px, 3vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  #brief-title {
+    margin: 0 0 18px;
+  }
+  #inquiry #brief {
+    padding: 14px;
+    background: var(--oat);
+    margin-bottom: 16px;
+  }
+  #inquiry textarea {
+    width: 100%;
+    min-height: 112px;
+  }
+  #studio #wall {
+    background: var(--oat) url(/mu-v2/workshop.webp) center/cover;
+    border-radius: 3px;
+  }
+  #studio :is(#tool-catalog, #progress),
+  #joints #hardware {
+    margin-top: 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  #studio #result,
+  #joints #checkFit {
+    color: var(--pine);
+    font-weight: 550;
+  }
+  #joints #jointTypes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 12px 24px;
+  }
+  #joints .joint-layout,
+  #joints #joint-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  #joints #assembly {
+    background: var(--oat);
+    max-width: 100%;
+  }
+  #joints #jointName {
+    font: 540 24px/36px var(--serif);
+  }
+  #woods .samples > button:nth-child(1),
+  #woods .samples > div:nth-child(1) {
+    --grain: url(/mu-v2/0.webp);
+  }
+  #woods .samples > button:nth-child(2),
+  #woods .samples > div:nth-child(2) {
+    --grain: url(/mu-v2/1.webp);
+  }
+  #woods .samples > button:nth-child(3),
+  #woods .samples > div:nth-child(3) {
+    --grain: url(/mu-v2/2.webp);
+  }
+  #woods .samples > button:nth-child(4),
+  #woods .samples > div:nth-child(4) {
+    --grain: url(/mu-v2/3.webp);
+  }
+  #woods .samples > button:nth-child(5),
+  #woods .samples > div:nth-child(5) {
+    --grain: url(/mu-v2/4.webp);
+  }
+  #woods .samples > button:nth-child(6),
+  #woods .samples > div:nth-child(6) {
+    --grain: url(/mu-v2/5.webp);
+  }
+  #woods .samples {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  #woods .samples > button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    justify-content: end;
+    padding: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    gap: 10px;
+    min-width: 0;
+    color: var(--ink);
+  }
+  #woods .samples > button:before {
+    content: "";
+    display: block;
+    height: clamp(80px, 10vw, 170px);
+    background: var(--grain) center/cover;
+  }
+  #woods .samples > button > canvas,
+  #woods .samples > button > i {
+    display: none;
+  }
+  #woods .samples > button[aria-pressed="true"] {
+    border-color: var(--pine);
+    background: #eef1e9;
+  }
+  #woods .note {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  #notes .journal,
+  #notes #journal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  #notes #memo {
+    width: 100%;
+    min-height: 184px;
+    resize: vertical;
+    background: #fffefb;
+  }
+  #notes #entries {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  #notes details,
+  #desk :is(#saved, #cloud-saved) > * {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  #desk #account {
+    padding: 24px 0;
+    border-block: 1px solid var(--line);
+    background: transparent;
+  }
+  #account form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+  }
+  #account form label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  #desk #sync-conflict {
+    border-inline-start: 3px solid var(--rust);
+    padding: 14px;
+    background: #f6efe6;
+  }
+  #business-desk {
+    display: block;
+    max-width: 100%;
+    padding: 24px 0;
+    background: transparent;
+  }
+  #business-title {
+    font: 540 26px/38px var(--serif);
+    margin-bottom: 16px;
+  }
+  .desk-switch {
+    padding: 10px 0;
+    margin-bottom: 22px;
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .desk-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+  }
+  .desk-switch label {
+    display: none;
+  }
+  .desk-links button {
+    min-height: 44px;
+    padding: 8px 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+  }
+  .desk-links button:is(:hover, [aria-pressed="true"]) {
+    box-shadow: inset 0 -2px var(--pine);
+    color: var(--pine);
+  }
+  .desk-switch span {
+    color: var(--rust);
+  }
+  #business-desk :is(details, section, article, [id]) {
+    scroll-margin-top: 18px;
+    min-width: 0;
+  }
+  #business-desk h4 {
+    font: 540 21px/32px var(--serif);
+    margin: 12px 0 18px;
+  }
+  #business-desk
+    :is(
+      .business-customers,
+      .business-inquiries,
+      .business-orders,
+      #business-customers,
+      #business-inquiries,
+      #business-orders,
+      .inventory
+    ) {
+    padding-block: 22px;
+    border-top: 1px solid var(--line);
+    background: none;
+  }
+  #business-desk .business-record {
+    margin: 12px 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fffefa;
+    min-width: 0;
+  }
+  #business-desk .business-record > .business-record {
+    padding: 12px;
+    background: var(--paper);
+  }
+  #business-desk .business-record > h4 {
+    margin-top: 0;
+  }
+  #business-desk :is(.stock-need, .stock-plan, .mixed, .cuts, .board-options) {
+    margin-block: 16px;
+    padding: 16px;
+    background: var(--oat);
+    border: 0;
+    border-radius: 3px;
+  }
+  #business-desk :is(.mixed, .cuts, .inventory) svg {
+    max-width: 100%;
+    height: auto;
+  }
+  #business-desk summary {
+    padding: 12px 0;
+    min-height: 46px;
+    cursor: pointer;
+    line-height: 1.55;
+  }
+  #business-desk details[open] > summary {
+    color: var(--pine);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  #business-desk .production {
+    display: revert;
+    padding: 0 0 8px;
+    margin: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+  }
+  #business-desk .production > summary {
+    font: 540 20px/30px var(--serif);
+    padding: 13px 0;
+  }
+  #business-desk :is(.costs, .payments, .monthly-report, .finance, .outlays) b {
+    display: block;
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: 550;
+    color: var(--ink);
+    padding: 14px 16px;
+    background: #edf0e8;
+    margin: 12px 0;
+  }
+  #business-desk .production details {
+    border-top: 1px solid var(--line);
+    padding-block: 6px;
+  }
+  #business-desk form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(208px, 100%), 1fr));
+    align-items: end;
+    gap: 14px 18px;
+    padding: 16px 0;
+    margin: 0;
+    min-width: 0;
+  }
+  #business-desk
+    form
+    > :is(p, details, fieldset, h4, textarea, div:not(.actions)) {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  #business-desk form label {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    color: var(--soft);
+    font-size: 14px;
+    min-width: 0;
+  }
+  #business-desk form label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    min-height: 44px;
+  }
+  #business-desk
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    width: 100%;
+    min-width: 0;
+    background: #fffefa;
+  }
+  #business-desk button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1px solid #929b8c;
+    border-radius: 3px;
+    white-space: normal;
+  }
+  #business-desk form button:not([type="button"]) {
+    color: white;
+    background: var(--pine);
+    border-color: var(--pine);
+  }
+  #business-desk form button:not([type="button"]):hover:enabled {
+    background: #304936;
+  }
+  #business-desk .desk-links button {
+    border: 0;
+    padding-inline: 2px;
+  }
+  #business-desk
+    :is(
+      .payments,
+      .outlays,
+      .finance,
+      .monthly-report,
+      .costs,
+      .work-stage
+    )[open] {
+    padding: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  #business-desk [role="alert"] {
+    color: var(--rust);
+  }
+  #business-desk :is(table, pre) {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  #business-desk p {
+    margin: 10px 0 14px;
+    max-width: 68em;
+  }
+  #business-desk .production :is(ol, ul) {
+    padding-left: 20px;
+  }
+}
+@media screen and (max-width: 900px) {
+  main :is(#design, #studio, #woods, #joints, #notes, #desk) {
+    padding: 32px var(--pad);
+  }
+  #design .config,
+  #joints .joint-layout,
+  #joints #joint-layout,
+  #notes .journal,
+  #notes #journal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  main :is(#design, #studio, #woods, #joints, #notes, #desk) h2,
+  .studio-title {
+    font-size: 27px;
+    line-height: 39px;
+    margin-bottom: 16px;
+  }
+  #design #product {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  #design #product .studio-title {
+    margin: 0;
+  }
+  #woods .samples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #woods .samples > button {
+    padding: 6px;
+    font-size: 14px;
+  }
+  #desk #account form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-links {
+    display: none;
+  }
+  .desk-switch label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+  #business-desk .desk-switch {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+  #business-desk :is(details, section, article, [id]) {
+    scroll-margin-top: 76px;
+  }
+  #business-desk .business-record,
+  #business-desk :is(.stock-plan, .stock-need, .mixed, .cuts, .board-options),
+  #business-desk .production[open] {
+    padding: 12px;
+  }
+  #business-desk .business-record .production[open] {
+    border-inline: 0;
+    padding-inline: 0;
+  }
+  #business-desk form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #business-desk form > * {
+    grid-column: 1/-1;
+  }
+  #business-desk form label:has(input[type="number"]) {
+    grid-column: auto;
+  }
+  #business-desk form button {
+    width: 100%;
+  }
+  #business-desk .production > summary {
+    font-size: 18px;
+  }
+  #business-desk .production b {
+    font-size: 17px;
+  }
+  #design .summary {
+    gap: 10px;
+  }
+  #design .summary button {
+    flex: 1 1 120px;
+  }
+}
+@media screen and (max-width: 360px) {
+  #woods .samples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #business-desk form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  html {
+    scroll-behavior: auto;
+  }
+  main *,
+  main *:before,
+  main *:after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+@media print {
+  .desk-switch {
+    display: none;
+  }
+}
+
+@media screen {
+  #design .studio-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  #design .studio-heading #product {
+    display: inline;
+    line-height: 1.5;
+    font:
+      400 16px/1.5 "Microsoft YaHei",
+      sans-serif;
+  }
+  #design .studio-heading .studio-title {
+    margin: 0;
+  }
+  #business-desk .production[open] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #business-desk :is(.inventory, .business-record) label {
+    min-width: 0;
+  }
+  #business-desk .desk-switch select {
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media screen and (min-width: 951px) {
+  #business-desk
+    :is(
+      .payments,
+      .finance,
+      .outlays,
+      .monthly-report,
+      .costs,
+      .work-stage
+    )[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  #business-desk .production[open] > * {
+    grid-column: 1/-1;
+  }
+  #business-desk :is(.outlays, .monthly-report)[open] > form {
+    grid-column: 2;
+    grid-row: 2 / span 5;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    background: var(--oat);
+  }
+  #business-desk
+    :is(.outlays, .monthly-report)[open]:has(> form)
+    > :not(summary, form) {
+    grid-column: 1;
+  }
+  #business-desk :is(.outlays, .monthly-report)[open] > summary {
+    grid-column: 1/-1;
+  }
+  #business-desk .payments[open] > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+  #business-desk .payments[open] > div > :not(form) {
+    grid-column: 1/-1;
+  }
+  #business-desk .payments[open] > div > form {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 16px;
+    background: var(--oat);
+  }
+}
+
+@media screen {
+  #business-desk .desk-switch .order-choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 430px);
+    gap: 14px;
+    align-items: center;
+    margin: 0 0 8px;
+  }
+  .hero .room .model-loader {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero .room .side-drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: static;
+  }
+  .model-notice {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    padding: 8px 12px;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  .model-notice button {
+    min-height: 44px;
+    color: var(--pine);
+    text-decoration: underline;
+    padding-inline: 10px;
+  }
+}
+@media screen and (max-width: 900px) {
+  #business-desk .desk-switch .order-choice {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  #business-desk:has(.order-choice) :is(details, section, article, [id]) {
+    scroll-margin-top: 146px;
+  }
+}

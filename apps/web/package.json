@@ -1,0 +1,28 @@
+{
+  "name": "muxu-web",
+  "private": true,
+  "version": "0.3.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "review": "node review.mjs",
+    "check": "tsc --noEmit",
+    "lint": "eslint app",
+    "format": "prettier --write app *.mjs",
+    "test:e2e": "node review.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}
