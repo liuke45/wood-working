@@ -1,5 +1,7 @@
 ## 未发布 · 工程管理
 
+- 增加独立的 `python scripts/muxu.py postgres` 检查；CI 迁移作业加入 V24、V25，覆盖库存预留竞争、开工与取消竞争、订单事件和库存流水写入失败后的回滚与重试。
+
 - 增加任务和 PR 模板、交付标准、文档导航及 V01–V33 验收矩阵。
 - 统一前后端本地检查，增加 GitHub Actions 检查和 PostgreSQL 空库迁移工作流。浏览器回归产物移至 `apps/web/test-results/`。
 

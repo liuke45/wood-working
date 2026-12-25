@@ -29,12 +29,16 @@ def api(module: str, *args: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task', choices=['dev', 'serve', 'web', 'api', 'check'])
+    parser.add_argument('task', choices=['dev', 'serve', 'web', 'api', 'postgres', 'check'])
     task = parser.parse_args().task
     if task == 'dev':
         web('dev')
     elif task == 'serve':
         api('uvicorn', 'muxu_api.main:app', '--reload')
+    elif task == 'postgres':
+        if not os.environ.get('MUXU_TEST_POSTGRES_URL'):
+            raise SystemExit('Set MUXU_TEST_POSTGRES_URL first. See docs/运行与验收.md')
+        api('pytest', '-v', 'tests/postgres.py')
     if task in ('api', 'check'):
         api('ruff', 'check', '.')
         api('pytest')
