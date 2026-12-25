@@ -174,7 +174,7 @@ export async function flows(page, frame, width) {
     await desk.locator(".business-customers").waitFor();
     await jump.scrollIntoViewIfNeeded();
     await page.screenshot({
-      path: "../../docs/review/v2-desk-" + width + ".png",
+      path: "test-results/review/v2-desk-" + width + ".png",
     });
     const outlays = desk.locator(".outlays");
     await click(outlays.locator("summary").first());
@@ -184,7 +184,7 @@ export async function flows(page, frame, width) {
     await outlays.getByText(/采购未付 ¥75/).waitFor({ timeout: 5000 });
     assert(await outlays.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
     await outlays.screenshot({
-      path: "../../docs/review/outlays-" + width + ".png",
+      path: "test-results/review/outlays-" + width + ".png",
     });
     await click(outlays.locator("summary").first());
     const monthly = desk
@@ -196,7 +196,7 @@ export async function flows(page, frame, width) {
     await monthly.getByText(/待核算 1 单/).waitFor({ timeout: 4000 });
     assert(await monthly.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
     await monthly.screenshot({
-      path: "../../docs/review/monthly-" + width + ".png",
+      path: "test-results/review/monthly-" + width + ".png",
     });
     await click(monthly.locator("summary").first());
     const stock = desk.locator("section.inventory");
@@ -212,7 +212,7 @@ export async function flows(page, frame, width) {
     await click(stock.getByText("登记变动"));
     await stock.getByText("建议补货", { exact: false }).waitFor();
     await stock.getByText("在库 10 · 预留 7 · 可用 3 张").waitFor();
-    await stock.screenshot({ path: `../../docs/review/stock-${width}.png` });
+    await stock.screenshot({ path: `test-results/review/stock-${width}.png` });
     const plan = stock.locator(".stock-plan");
     await click(plan.locator("summary").first());
     const leg = plan.locator(".stock-need").filter({ hasText: "腿 ·" });
@@ -235,7 +235,7 @@ export async function flows(page, frame, width) {
     await leg.getByText("缺 1 件").waitFor();
     assert.equal(await leg.locator("button").count(), 0);
     assert(await plan.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
-    await plan.screenshot({ path: "../../docs/review/plan-" + width + ".png" });
+    await plan.screenshot({ path: "test-results/review/plan-" + width + ".png" });
     await click(plan.locator("summary").first());
     for (const length of [1200, 500]) {
       await stock
@@ -260,11 +260,11 @@ export async function flows(page, frame, width) {
     await mixed.locator("svg").first().waitFor();
     assert(await mixed.getByText("导出混排 CSV").isVisible());
     await mixed.screenshot({
-      path: "../../docs/review/mixed-" + width + ".png",
+      path: "test-results/review/mixed-" + width + ".png",
     });
     assert(await compare.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
     await compare.screenshot({
-      path: "../../docs/review/boards-" + width + ".png",
+      path: "test-results/review/boards-" + width + ".png",
     });
     await click(plan.locator("summary").first());
     const cut = desk.locator(".business-orders .cuts");
@@ -294,7 +294,7 @@ export async function flows(page, frame, width) {
           ];
     });
     assert.deepEqual(overflow, []);
-    await cut.screenshot({ path: "../../docs/review/cut-" + width + ".png" });
+    await cut.screenshot({ path: "test-results/review/cut-" + width + ".png" });
     await click(cut.locator("summary"));
     await desk.locator(".order-choice select").waitFor();
     assert(await desk.locator(".order-choice select").inputValue());
@@ -330,7 +330,7 @@ export async function flows(page, frame, width) {
             .waitFor();
           if (left === 7) {
             await board.screenshot({
-              path: "../../docs/review/batch-" + width + ".png",
+              path: "test-results/review/batch-" + width + ".png",
             });
             assert(
               await board.evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
@@ -358,7 +358,7 @@ export async function flows(page, frame, width) {
     await stock.getByLabel(/可退 5 张/).waitFor();
     assert(await stock.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
     await stock.screenshot({
-      path: "../../docs/review/returns-" + width + ".png",
+      path: "test-results/review/returns-" + width + ".png",
     });
     assert(await phase.isDisabled());
     assert.equal(
@@ -368,7 +368,7 @@ export async function flows(page, frame, width) {
     assert.equal(await desk.getByLabel("咨询状态").inputValue(), "completed");
     assert(await desk.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
     await desk.screenshot({
-      path: `../../docs/review/orders-${page.viewportSize().width}.png`,
+      path: `test-results/review/orders-${page.viewportSize().width}.png`,
     });
     await click(el("save"));
     await page.getByText("方案已保存到云端").waitFor();

@@ -1,12 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { mountShop } from "./shop";
 import { muxuApi, type ApiTool } from "./api-client";
 export function Workshop({ ready, done, mark }) {
   const ref = useRef<HTMLElement>(null);
   const [tools, setTools] = useState<ApiTool[]>([]);
+  const reloadAnchor = useRef<{ target: HTMLElement; height: number } | null>(null);
   useEffect(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const target = document.getElementById(location.hash.slice(1));
+    if (navigation?.type === "reload" && target && ref.current) {
+      reloadAnchor.current = { target, height: ref.current.offsetHeight };
+    }
     muxuApi.tools().then(setTools).catch(() => setTools([]));
   }, []);
+  useLayoutEffect(() => {
+    const anchor = reloadAnchor.current;
+    if (!tools.length || !anchor || !ref.current) return;
+    reloadAnchor.current = null;
+    const { target, height } = anchor;
+    if (!target.isConnected || location.hash !== `#${target.id}`) return;
+    // On reload Chromium can restore the previous scroll offset and then
+    // compensate a second time when the tool catalog expands above it.
+    const growth = ref.current.offsetHeight - height;
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+    const offset = target.getBoundingClientRect().top - margin;
+    if (growth > 0 && Math.abs(offset + growth) <= 2) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [tools]);
   useEffect(() => mountShop(ref.current, ready, mark), [ready, mark]);
   return (
     <section ref={ref} id="studio">

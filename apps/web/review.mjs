@@ -36,7 +36,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 try {
-  mkdirSync("../../docs/review", { recursive: true });
+  mkdirSync("test-results/review", { recursive: true });
   for (const width of [1440, 390]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
@@ -480,11 +480,11 @@ try {
       }
       assert(!/�|\?\?/.test(await page.locator("body").innerText()));
       if (!process.env.REVIEW_URL)
-        await page.screenshot({ path: "../../docs/review/" + width + ".png" });
+        await page.screenshot({ path: "test-results/review/" + width + ".png" });
       if (!process.env.REVIEW_URL)
         await page
           .locator("#works")
-          .screenshot({ path: "../../docs/review/gallery-" + width + ".png" });
+          .screenshot({ path: "test-results/review/gallery-" + width + ".png" });
       await page.getByText("黑胡桃木", { exact: true }).first().click();
       const hero = page.locator(".hero");
       await page.route(
@@ -508,7 +508,7 @@ try {
       await hero.getByRole("button", { name: "显示尺寸" }).click();
       await hero.getByText("宽 420 mm", { exact: true }).waitFor();
       await page.screenshot({
-        path: "../../docs/review/v2-home-" + width + ".png",
+        path: "test-results/review/v2-home-" + width + ".png",
       });
       await page.locator(".measure").click();
       await page.locator(".hero .primary").press("Enter");
@@ -522,15 +522,20 @@ try {
       );
       await page.locator('nav a[href="#woods"]').click();
       await page.waitForURL("**/#woods");
-      await page.goto(target + "/");
-      await page.goto(target + "/#woods");
-      await page.reload();
-      await page.waitForFunction(() => {
+      const woodsInView = () => {
         const woods = document.getElementById("woods");
-        if (!woods) return false;
+        if (!woods || location.hash !== "#woods") return false;
         const top = woods.getBoundingClientRect().top;
         return top >= -2 && top < innerHeight;
-      });
+      };
+      await page.waitForFunction(woodsInView);
+      await page.goto(target + "/");
+      await page.locator("#woods").waitFor({ state: "attached" });
+      await page.goto(target + "/#woods");
+      await page.waitForFunction(woodsInView);
+      await page.reload();
+      await page.locator("#tool-catalog").waitFor();
+      await page.waitForFunction(woodsInView);
       await page.getByRole("button", { name: "书房", exact: true }).click();
       assert.equal(await page.locator(".tile").count(), 2);
       await page.locator(".tile").first().click();
