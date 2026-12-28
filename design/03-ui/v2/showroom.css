@@ -1,0 +1,101 @@
+/* 窗边几：墙面延伸到文字区，家具始终由参数模型绘制。 */
+html { scroll-padding-top: 76px; }
+header { border: 0; min-height: 72px; }
+header .brand { gap: 8px; font-size: 24px; font-weight: 650; }
+.brand svg { width: 32px; }
+.brand small { margin: 4px 0 0 3px; font: 500 12px/1.2 system-ui; letter-spacing: .15em; }
+header nav { flex: 1; margin-left: clamp(20px, 10vw, 180px); gap: clamp(12px, 3.2vw, 62px); }
+header nav button { font-size: 16px; white-space: nowrap; }
+header nav button:last-child { margin-left: auto; }
+header button:hover:enabled, .hero button:not(.primary):hover:enabled { background: transparent; color: #765031; }
+header [aria-current] { color: #005ebd; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(660px, calc(100svh - 72px), 1000px);
+  grid-template-columns: 38% 62%;
+  background: #f8f7f3;
+  color: #25241f;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 0 22%; z-index: -1;
+  background: url(assets/room.webp) center / cover;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to left, transparent, #000 48%);
+}
+.hero .intro { padding-left: clamp(40px, 8vw, 148px); padding-right: 0; }
+.hero .caption { align-items: baseline; letter-spacing: 0; gap: 16px; }
+.hero .intro h1 { margin: 0; font: 550 clamp(56px, 6vw, 100px)/1.2 MuSerif,"Songti SC",serif; letter-spacing: .02em; }
+.hero .caption span { font-size: 14px; border: 0; padding: 0; color: #655d53; }
+.hero .intro p { margin: 16px 0 38px; font-size: clamp(16px, 1.35vw, 22px); color: #514f49; }
+.hero .size { border: 0; font: 500 17px/1.4 system-ui; gap: 24px; padding: 0; white-space: nowrap; }
+.hero .size button { font-size: 14px; gap: 6px; color: #514c44; }
+.hero .woodpick { gap: 30px; margin: 20px 0; }
+.hero .woodpick button { padding: 0; gap: 12px; flex: none; border: 0; background: transparent; outline: none; }
+.hero .woodpick button:focus-visible { outline: 2px solid #0066cc; outline-offset: 6px; }
+.hero .woodpick svg { display: none; }
+.hero .grain { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0001; }
+.hero [aria-pressed=true] .grain { outline: 1.5px solid currentColor; outline-offset: 4px; }
+.hero .pairSwitch { margin: 0 0 36px; }
+.hero .toggle[aria-checked=true] i { background: #353d36; }
+.hero button.primary { min-height: 52px; padding-inline: 36px; background: #262722; font-weight: 500; }
+.hero button.primary:hover:enabled { background: #41483d; }
+.hero .room { background: none; border-radius: 0; box-shadow: none; }
+.hero .room canvas { top: 51%; height: min(89cqh, 87cqw); filter: saturate(.76) drop-shadow(0 12px 10px #50311724); animation: none; }
+.hero .dx { bottom: 4%; }
+.hero .dy { right: 2%; }
+.hero .dz { top: 8%; }
+.stage, .piece > div, .tiny, .scene img, .woodrow .grain { border-radius: 12px; }
+.scene .dot { z-index: 2; }
+.scene .dot:active:enabled { transform: translate(-50%,-50%); }
+.scene img { pointer-events: none; }
+.tools button[aria-pressed=true] { color:#005ebd; background:#e8f2ff; }
+.sideForm, .customers aside, .sheet { border-radius: 16px; }
+.biz select, .biz input { background: white; }
+.biz .bizLinks, .biz .switches { background: #f2f2f4; padding: 3px; gap: 2px; border: 0; border-radius: 10px; width: fit-content; max-width: 100%; }
+.biz .bizLinks button, .biz .switches button { color: #47474b; font-weight: 500; }
+.biz .bizLinks button[aria-pressed=true], .biz .switches button[aria-pressed=true] { color: var(--ink); font-weight: 600; background: white; border-color: transparent; box-shadow: 0 1px 4px #15161b21; }
+@media (max-width: 1120px) {
+  header nav { margin-left: 2vw; gap: 1.8vw; }
+  .hero .intro { padding-left: var(--pad); }
+  .hero .size { gap: 12px; font-size: 16px; }
+}
+@media (max-width: 950px) {
+  .biz .bizLinks { width: 100%; justify-content: space-between; }
+  .biz .bizLinks button { font-size: 14px; flex: 1; padding-inline: 2px; }
+  .hero .intro { padding-left: 4vw; }
+  .hero .size { gap: 8px; font-size: 15px; }
+}
+@media (max-width: 800px) {
+  html { scroll-padding-top: 96px; }
+  header { padding: 4px var(--pad) 0; }
+  header .brand { font-size: 21px; }
+  header nav { margin: 0; padding: 0; gap: 0; overflow: visible; justify-content: space-between; }
+  header nav button, header nav button:not(:last-child) { padding: 0; min-width: 44px; font-size: 14px; }
+  header nav button:last-child { position: absolute; top: 4px; right: var(--pad); gap: 6px; }
+  header nav svg.icon { display: block; width: 18px; }
+  .hero { display: flex; flex-direction: column; min-height: calc(100svh - 92px); }
+  .hero .intro { align-self: stretch; padding: 24px var(--pad) 0; }
+  .hero .intro h1 { font-size: 44px; }
+  .hero .intro p { margin: 6px 0 8px; }
+  .hero .size { gap: 18px; font-size: 16px; }
+  .hero .woodpick { gap: 24px; margin: 6px 0; }
+  .hero .grain { width: 28px; height: 28px; }
+  .hero .woodpick button { font-size: 15px; gap: 10px; }
+  .hero .pairSwitch { display: inline-flex; margin: 6px 0; }
+  .hero button.primary { float: right; margin: 6px 0; min-height: 44px; padding: 8px 20px; }
+  .hero::before { inset: auto 0 0; height: calc(100% - 259px); mask-image: linear-gradient(transparent, black 35%); background-position: 40% center; }
+  .hero .room { flex: 1 0 clamp(330px, 98vw, 550px); height: auto; }
+  .hero .room canvas { height: min(86cqh, 89cqw); top: 51%; }
+  .hero .dy { right: -14px; }
+  .hero .dz { top: 6%; }
+}
+@media (max-width: 360px) {
+  .hero .size { gap: 6px; font-size: 15px; }
+  .hero button.primary { padding-inline: 10px; }
+  .biz .bizLinks { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:enabled, .pressed { scale: 1; }
+  .piece:hover > div { transform: none; }
+}

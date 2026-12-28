@@ -223,8 +223,8 @@
     <h1>木序 <span>MU XU / 02</span>　<small>全项目界面设计稿</small></h1>
     <div class="tools">
       <button id="d">桌面</button><button id="m">手机</button
-      ><a id="png" target="_blank">原图 ↗</a
-      ><a id="try" class="primary" target="_blank">点击演示 ↗</a>
+      ><a id="png" target="_blank">查看原图</a
+      ><a id="try" class="primary" target="_blank">打开点击演示</a>
     </div>
   </header>
   <main>
@@ -235,8 +235,8 @@
         <h2></h2>
         <div class="tools">
           <button id="toggle">首屏折线</button
-          ><button id="prev" aria-label="上一帧">←</button
-          ><button id="next" aria-label="下一帧">→</button>
+          ><button id="prev" aria-label="上一帧">上一帧</button
+          ><button id="next" aria-label="下一帧">下一帧</button>
         </div>
       </div>
       <p></p>
@@ -358,4 +358,169 @@
     window.onhashchange = display;
     display();
   </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      background: #f5f5f7;
+      color: #1d1d1f;
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+        "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 64px;
+      background: rgb(255 255 255 / 82%);
+      border-bottom-color: rgb(210 210 215 / 72%);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+    h1,
+    h2 {
+      font-family: inherit;
+      font-weight: 650;
+      letter-spacing: -0.035em;
+    }
+    h1 {
+      font-size: 21px;
+    }
+    header h1 span {
+      color: #6e6e73;
+      font-size: 11px;
+    }
+    header small,
+    p,
+    footer {
+      color: #6e6e73;
+    }
+    main {
+      grid-template-columns: 232px minmax(0, 1fr);
+    }
+    aside {
+      border-right: 1px solid #e5e5ea;
+      background: #fff;
+    }
+    aside small {
+      margin-top: 20px;
+      color: #6e6e73;
+    }
+    button,
+    select,
+    a {
+      border-radius: 8px;
+      transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 110ms ease,
+        box-shadow 160ms ease;
+    }
+    button:active,
+    a:active {
+      transform: scale(0.98);
+    }
+    a[aria-current],
+    button[aria-pressed="true"],
+    .tools .primary {
+      background: #0071e3;
+      color: white;
+    }
+    .tools a.primary {
+      border-radius: 999px;
+    }
+    select {
+      background: #fff;
+      border-color: #d2d2d7;
+    }
+    article {
+      padding-top: 28px;
+    }
+    .head {
+      margin-bottom: 14px;
+    }
+    .head h2 {
+      font-size: 24px;
+    }
+    section {
+      gap: 6px;
+      margin: 14px 0 20px;
+    }
+    section button[aria-pressed="true"] {
+      background: #e8f2ff;
+      color: #0066cc;
+    }
+    figure {
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgb(29 29 31 / 9%);
+    }
+    #fold {
+      border-color: #bf4800;
+    }
+    #fold span {
+      background: #bf4800;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #0071e3;
+      outline-offset: 2px;
+    }
+    @media (max-width: 960px) {
+      header {
+        min-height: auto;
+      }
+      article {
+        padding-top: 16px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      header h1 span {
+        display: none;
+      }
+      .tools {
+        gap: 4px;
+      }
+      .tools > * {
+        padding-inline: 8px;
+      }
+      .head h2 {
+        font-size: 19px;
+      }
+      section {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+      }
+      section::-webkit-scrollbar {
+        display: none;
+      }
+      section button {
+        flex: 0 0 auto;
+      }
+      figure {
+        border-radius: 10px;
+      }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      header {
+        background: #fff;
+        backdrop-filter: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </html>

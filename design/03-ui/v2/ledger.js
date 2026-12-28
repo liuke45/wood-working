@@ -58,7 +58,7 @@ function initLedger(id, f) {
       fin && f === 6
         ? [
             "已冲销 · 水电 ¥10.00 · 重复录入",
-            "调整归属 · 采购付款 ¥50.00 → 工作室银行卡",
+            "调整归属 · 采购付款 ¥50.00 · 工作室银行卡",
           ]
         : [],
     customerDue: "2026-12-20",
@@ -462,7 +462,7 @@ function ledgerAction(a) {
         break;
       case 2:
         r.account = b.account;
-        msg = "调整归属 · " + rowLabel(r, b.selected) + " → " + b.account;
+        msg = "调整归属 · " + rowLabel(r, b.selected) + " · " + b.account;
         break;
       case 3:
         b.due = b.newDue;

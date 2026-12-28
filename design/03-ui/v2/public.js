@@ -126,11 +126,11 @@ function timber(m) {
 function hero() {
   const x = s.hero;
   return `<div class="hero"><div class="intro">
- <div class="caption"><i></i>窗边几<span>概念设计</span></div>
- <h1>给窗边留一张小几</h1><p>${x.n ? "把书放在下层，桌面留给一杯茶。" : "留出下方空间，让桌面更轻巧。"}</p>
- <div class="size">${icon("ruler")}${dims(x)}<small>宽 × 深 × 高</small></div>
- ${timber(x.m)}<div class="pairSwitch">${toggle("下层板", !!x.n, "shelf")}${toggle("显示尺寸", s.measure, "measure")}</div>
- ${btn("带入自由设计", "carry", "primary wide", icon("pencil"))}</div>
+ <div class="caption"><h1>窗边几</h1><span>概念设计</span></div>
+ <p>${x.n ? "把书放在下层，桌面留给一杯茶。" : "移去层板，给脚边多留一点空间。"}</p>
+ <div class="size"><span title="宽 × 深 × 高">${dims(x)}</span>${btn(s.measure ? "隐藏尺寸" : "查看尺寸", "measure", "plain", icon("ruler"))}</div>
+ ${timber(x.m)}<div class="pairSwitch">${toggle("下层板", !!x.n, "shelf")}</div>
+ ${btn("带入自由设计", "carry", "primary")}</div>
  <div class="room ${s.loading ? "loading" : ""} ${s.failed ? "alt" : ""}">${s.loading ? "<b>正在载入窗边几…</b>" : model(x, false, s.failed)}
  ${s.measure ? '<span class="dim dx">宽 420 mm</span><span class="dim dy">高 480 mm</span><span class="dim dz">深 320 mm</span>' : ""}
  ${s.failed ? `<div class="fallback">三维暂不可用，已显示静态示意图 ${btn("重试", "retryModel")}</div>` : ""}</div></div>`;

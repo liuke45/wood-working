@@ -192,11 +192,60 @@ function render() {
     if (!modal.open) modal.showModal();
   } else if (modal.open) modal.close();
   paint();
+  animateBoard(long, key);
   if (key)
     (s.dialog ? modal : paper)
       .querySelector(`[data-do="${key}"]`)
       ?.focus({ preventScroll: true });
   if (!s.dialog) scrollTo(0, sy);
+}
+let boardMotion, lastPage;
+function animateBoard(long, key) {
+  if (!window.gsap) return;
+  const entering = lastPage !== s.page;
+  lastPage = s.page;
+  boardMotion?.revert();
+  if (!entering && !long && !/^(wood:|shelf|measure)/.test(key || "")) return;
+  boardMotion = gsap.matchMedia();
+  boardMotion.add(
+    "(prefers-reduced-motion: no-preference)",
+    () => {
+      const scope = document.querySelector("#paper main");
+      if (!scope) return;
+      const tl = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.32, clearProps: "opacity,transform" } });
+      const hero = scope.querySelector(".hero");
+      if (entering && hero) {
+        tl.from(hero.querySelector(".intro"), {y: 10, opacity: 0.6})
+          .from(hero.querySelector(".room"), {opacity: 0.55, duration: 0.56}, 0);
+      } else if (entering) {
+        tl.from(scope.firstElementChild, {opacity: 0.7, y: 8});
+      } else if (hero && /^(wood:|shelf|measure)/.test(key || "")) {
+        const target = hero.querySelectorAll(key === "measure" ? ".dim" : "canvas");
+        if (target.length) tl.from(target, { opacity: 0.65, duration: 0.18, clearProps: "opacity" });
+      }
+      if (long && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray(":scope > section:not(#A01)", scope).forEach((section) => {
+          if (section.getBoundingClientRect().top < innerHeight) return;
+          gsap.fromTo(
+            section,
+            { y: 16, autoAlpha: 0.7 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.48,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: section,
+                start: "top 88%",
+                once: true,
+              },
+            },
+          );
+        });
+      }
+    },
+  );
 }
 function go(id) {
   s.flash = "";

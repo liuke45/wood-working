@@ -155,7 +155,7 @@ function slab(c) {
     cuts.forEach(([name, ...r]) => box(r, name));
     if (!i) box(c.defect, "", "url(#avoid)", "#894721");
   }
-  return `<div class="between"><b>0${i + 1}　白橡木 · ${w} × ${h} × ${t} mm</b><small>顺纹方向 ⟶</small></div><svg class="slab" viewBox="0 0 ${w} ${h}" role="img" aria-label="第 ${i + 1} 张板的${c.tab ? "实测余料" : "零件排布"}，坐标见下方"><defs><pattern id="avoid" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#f9ead7"/><path stroke="#894721" stroke-width="5" d="M0 0V18"/></pattern></defs>${shapes.join("")}${labels.join("")}</svg><div class="cutLabel"><i></i>${c.tab ? "实测余料" + (shapes.length > c.rem.length ? "<i></i>重叠区" : "") : `排入零件${i ? "" : "<i></i>避让区"}`}　左上角为原点 · 单位 mm</div>`;
+  return `<div class="between"><b>0${i + 1}　白橡木 · ${w} × ${h} × ${t} mm</b><small>顺纹方向</small></div><svg class="slab" viewBox="0 0 ${w} ${h}" role="img" aria-label="第 ${i + 1} 张板的${c.tab ? "实测余料" : "零件排布"}，坐标见下方"><defs><pattern id="avoid" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#f9ead7"/><path stroke="#894721" stroke-width="5" d="M0 0V18"/></pattern></defs>${shapes.join("")}${labels.join("")}</svg><div class="cutLabel"><i></i>${c.tab ? "实测余料" + (shapes.length > c.rem.length ? "<i></i>重叠区" : "") : `排入零件${i ? "" : "<i></i>避让区"}`}　左上角为原点 · 单位 mm</div>`;
 }
 function cutView() {
   const c = s.cut,

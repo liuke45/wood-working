@@ -42,7 +42,7 @@ function closeTool(i) {
      '<path fill="#65462e" d="M250 155h110v140H250z"/><path d="M323 162h34l-6 121h-22z"/><rect x="319" y="260" width="42" height="145" rx="15" fill="#7c502d"/>',
      '<rect x="254" y="147" width="126" height="153" fill="#a5764f"/><g transform="rotate(-24 345 205)" fill="#d3ad78"><rect x="314" y="180" width="42" height="240"/><rect x="205" y="110" width="274" height="110" rx="12"/></g>',
    ][i]
- }</g><g font-size="22" fill="#303e33"><text x="34" y="68">${["基准边 ↓", "顺纹方向 →", "保留侧", "榫眼边界", "榫肩贴合"][i]}</text><text x="460" y="414">${["贴靠 · 划线", "刨花 · 接触面", "锯缝 · 废料侧", "进深 · 清角", "对位 · 间隙"][i]}</text></g></svg>`;
+ }</g><g font-size="22" fill="#303e33"><text x="34" y="68">${["基准边", "顺纹方向", "保留侧", "榫眼边界", "榫肩贴合"][i]}</text><text x="460" y="414">${["贴靠 · 划线", "刨花 · 接触面", "锯缝 · 废料侧", "进深 · 清角", "对位 · 间隙"][i]}</text></g></svg>`;
 }
 function workshop() {
   const k = s.tool,
