@@ -8,3 +8,6 @@ out/
 
 /opencode.jsonc
 *.egg-info/
+
+/.agents/skills/
+/.taste-skill/
